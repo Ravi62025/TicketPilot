@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Outlet } from "react-router-dom";
 import {
   Menu,
   X,
@@ -15,6 +15,7 @@ import {
   LogOut,
   ChevronLeft,
 } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 const navItems = [
   { name: "Dashboard", icon: LayoutDashboard, to: "/preview" },
@@ -27,6 +28,7 @@ const navItems = [
 
 export default function Layout({ children }) {
   const navigate = useNavigate();
+  const { user, logout, loading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -40,7 +42,15 @@ export default function Layout({ children }) {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const user = { name: "Alex Rivera", role: "Admin", email: "alex@ticketpilot.local" };
+  const handleSignOut = () => {
+    logout();
+    navigate("/login");
+    setSidebarOpen(false);
+  };
+
+  const displayUser = user
+    ? { name: user.name, role: user.role, email: user.email }
+    : { name: "Guest", role: "Customer", email: "" };
 
   return (
     <div className="flex h-screen overflow-hidden">
@@ -72,7 +82,9 @@ export default function Layout({ children }) {
           </button>
         </div>
         <nav className="mt-4 px-3 space-y-1" aria-label="Main navigation">
-          {navItems.map((item) => (
+          {navItems
+            .filter((item) => item.name !== "Admin" || user?.role === "admin")
+            .map((item) => (
             <button
               key={item.name}
               onClick={() => {
@@ -93,15 +105,15 @@ export default function Layout({ children }) {
             </div>
             <div className="overflow-hidden">
               <p className="text-sm font-semibold text-brand-text truncate">
-                {user.name}
+                {displayUser.name}
               </p>
-              <p className="text-xs text-slate-500 truncate">{user.role}</p>
+              <p className="text-xs text-slate-500 truncate">{displayUser.role}</p>
             </div>
           </div>
           <button
             type="button"
             className="mt-3 w-full btn-secondary btn-sm"
-            onClick={() => navigate("/login")}
+            onClick={handleSignOut}
           >
             <LogOut className="h-4 w-4 mr-2" /> Sign out
           </button>
@@ -147,9 +159,9 @@ export default function Layout({ children }) {
               </div>
               <div className="text-right hidden md:block">
                 <p className="text-sm font-semibold text-brand-text">
-                  {user.name}
+                  {displayUser.name}
                 </p>
-                <p className="text-xs text-slate-500">{user.role}</p>
+                <p className="text-xs text-slate-500">{displayUser.role}</p>
               </div>
             </div>
           </div>
@@ -157,7 +169,7 @@ export default function Layout({ children }) {
 
         {/* Page content */}
         <main className="flex-1 overflow-y-auto bg-brand-bg p-4 md:p-6">
-          {children}
+          <Outlet />
         </main>
       </div>
     </div>

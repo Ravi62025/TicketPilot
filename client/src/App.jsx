@@ -3,20 +3,38 @@ import Layout from "./layout/Layout";
 import Preview from "./pages/Preview";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
     <Routes>
+      {/* Public auth routes */}
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/" element={<Layout />}>
+
+      {/* Protected app routes */}
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }
+      >
         <Route index element={<Preview />} />
         <Route path="preview" element={<Preview />} />
         <Route path="tickets" element={<Preview />} />
         <Route path="support" element={<Preview />} />
         <Route path="help" element={<Preview />} />
         <Route path="analytics" element={<Preview />} />
-        <Route path="admin" element={<Preview />} />
+        <Route
+          path="admin"
+          element={
+            <ProtectedRoute roles={["admin"]}>
+              <Preview />
+            </ProtectedRoute>
+          }
+        />
       </Route>
     </Routes>
   );
