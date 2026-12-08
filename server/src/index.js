@@ -38,6 +38,7 @@ app.get("/", (req, res) => {
 // Routes will be mounted here
 // app.use("/api/auth", require("./routes/auth"));
 app.use("/api/auth", require("./routes/auth"));
+app.use("/api/tickets", require("./routes/tickets"));
 
 const PORT = process.env.PORT || 5000;
 
