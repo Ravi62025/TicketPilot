@@ -7,6 +7,9 @@ const ticketAPI = {
   create: (data) => api.post("/api/tickets", data),
   update: (id, data) => api.patch(`/api/tickets/${id}`, data),
   agents: () => api.get("/api/tickets/agents"),
+  messages: {
+    list: (ticketId) => api.get(`/api/tickets/${ticketId}/messages`),
+  },
 };
 
 export { ticketAPI };

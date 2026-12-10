@@ -122,7 +122,7 @@ exports.me = async (req, res) => {
 function jwtSign(user) {
   const jwt = require("jsonwebtoken");
   return jwt.sign(
-    { id: user._id, email: user.email, role: user.role },
+    { id: user._id, name: user.name, email: user.email, role: user.role },
     process.env.JWT_SECRET,
     { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
   );

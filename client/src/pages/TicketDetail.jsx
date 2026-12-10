@@ -15,6 +15,7 @@ import Card from "../components/Card";
 import Badge from "../components/Badge";
 import Input from "../components/Input";
 import Select from "../components/Select";
+import Chat from "../components/Chat";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { ticketAPI } from "../api/tickets";
@@ -341,6 +342,12 @@ export default function TicketDetail() {
                   </div>
                 </div>
               </div>
+            </Card>
+            <Card className="p-6">
+              <h3 className="text-lg font-semibold text-brand-text mb-4">
+                Conversation
+              </h3>
+              <Chat ticketId={ticket._id} />
             </Card>
           </div>
 

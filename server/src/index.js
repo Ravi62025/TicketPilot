@@ -5,6 +5,7 @@ const cookieParser = require("cookie-parser");
 const helmet = require("helmet");
 const mongoose = require("mongoose");
 const connectDB = require("./config/db");
+const { initSocket } = require("./socket");
 
 const app = express();
 
@@ -36,17 +37,18 @@ app.get("/", (req, res) => {
 });
 
 // Routes will be mounted here
-// app.use("/api/auth", require("./routes/auth"));
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/tickets", require("./routes/tickets"));
+app.use("/api/tickets", require("./routes/messages"));
 
 const PORT = process.env.PORT || 5000;
 
 connectDB()
   .then(() => {
-    app.listen(PORT, () => {
+    const httpServer = app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
+    initSocket(httpServer);
   })
   .catch((error) => {
     console.error(`MongoDB connection failed: ${error.message}`);
