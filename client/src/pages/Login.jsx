@@ -31,7 +31,7 @@ export default function Login() {
     setSubmitting(true);
     try {
       await login({ email: formData.email, password: formData.password });
-      navigate("/preview");
+      navigate("/");
     } catch (error) {
       const data = error.response?.data;
       if (data?.errors) {

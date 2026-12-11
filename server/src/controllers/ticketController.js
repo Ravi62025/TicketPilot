@@ -1,5 +1,6 @@
 const Ticket = require("../models/Ticket");
 const User = require("../models/User");
+const { classifyTicket } = require("../services/aiService");
 const { validationResult } = require("express-validator");
 
 const escapeRegex = (text) =>
@@ -18,6 +19,50 @@ const parseSort = (sortValue) => {
   }
   const [field, dir] = sortValue.split("_");
   return { [field]: dir === "desc" ? -1 : 1 };
+};
+
+// Simple fixed-window rate limiter: 10 ticket creations per hour per user.
+const createTicketLimiterBuckets = new Map(); // userId => { count, resetAt }
+const createTicketLimiter = (userId) => {
+  const now = Date.now();
+  let bucket = createTicketLimiterBuckets.get(userId);
+  if (!bucket || now > bucket.resetAt) {
+    bucket = { count: 0, resetAt: now + 60 * 60 * 1000 };
+    createTicketLimiterBuckets.set(userId, bucket);
+  }
+  bucket.count += 1;
+  return bucket.count <= 10;
+};
+
+/**
+ * Background AI classification with an 8-second timeout.
+ * Updates the ticket's category, priority, sentiment and aiStatus.
+ */
+const classifyInBackground = async (ticketId, subject, description) => {
+  let classification;
+  try {
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("classification timeout")), 8000)
+    );
+    classification = await Promise.race([classifyTicket(subject, description), timeout]);
+  } catch {
+    classification = null;
+  }
+
+  const update = classification
+    ? {
+        category: classification.category,
+        priority: classification.priority,
+        sentiment: classification.sentiment,
+        aiStatus: "done",
+      }
+    : { aiStatus: "failed" };
+
+  try {
+    await Ticket.findOneAndUpdate({ _id: ticketId, aiStatus: "pending" }, update);
+  } catch {
+    // Best effort; ignore DB errors in background job.
+  }
 };
 
 /**
@@ -152,22 +197,36 @@ exports.createTicket = async (req, res) => {
     return res.status(400).json({ success: false, errors: errors.array() });
   }
 
-  try {
-    const { subject, description, category } = req.body;
+  // Rate limit: 10 ticket creations per hour per user.
+  if (!createTicketLimiter(req.user.id)) {
+    return res.status(429).json({
+      success: false,
+      message: "Too many tickets. Slow down.",
+    });
+  }
 
+  try {
+    const { subject, description } = req.body;
+
+    // Save immediately with defaults and aiStatus "pending"; classify in the
+    // background so the customer is not kept waiting.
     const ticket = await Ticket.create({
       subject,
       description,
       customer: req.user.id,
       priority: "medium",
-      category: category || "general",
+      category: "general",
       status: "open",
       sentiment: "neutral",
+      aiStatus: "pending",
     });
 
     const populated = await Ticket.findById(ticket._id)
       .populate("customer", "name email role")
       .populate("assignedAgent", "name email role");
+
+    // Fire-and-forget background AI classification (8-second timeout).
+    classifyInBackground(ticket._id, subject, description);
 
     return res.status(201).json({
       success: true,
@@ -175,7 +234,6 @@ exports.createTicket = async (req, res) => {
       data: populated,
     });
   } catch (error) {
-    console.error(error);
     return res.status(500).json({ success: false, message: "Server error" });
   }
 };
@@ -238,12 +296,20 @@ exports.updateTicket = async (req, res) => {
         "category",
         "sentiment",
       ];
-      
+
+      const labelFieldsChanged = ["category", "priority", "sentiment"].some(
+        (field) => req.body[field] !== undefined && req.body[field] !== ticket[field]
+      );
+
       scalarFields.forEach((field) => {
         if (req.body[field] !== undefined) {
           ticket[field] = req.body[field];
         }
       });
+
+      if (labelFieldsChanged) {
+        ticket.aiStatus = "corrected";
+      }
     }
 
     await ticket.save();

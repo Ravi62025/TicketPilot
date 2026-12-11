@@ -30,6 +30,11 @@ const ticketSchema = new mongoose.Schema(
       enum: ["positive", "neutral", "negative"],
       default: "neutral",
     },
+    aiStatus: {
+      type: String,
+      enum: ["pending", "done", "failed", "corrected"],
+      default: "pending",
+    },
   },
   { timestamps: true }
 );

@@ -47,7 +47,6 @@ router.post(
       .isString()
       .isLength({ min: 1, max: 5000 })
       .withMessage("Description must be 1-5000 characters"),
-    body("category").optional().trim(),
   ],
   createTicket
 );
@@ -64,7 +63,7 @@ router.patch(
     param("id").isMongoId().withMessage("Invalid ticket id"),
     body("status").optional().trim().isIn(["open", "in_progress", "resolved", "closed"]),
     body("priority").optional().trim().isIn(["low", "medium", "high", "urgent"]),
-    body("category").optional().trim(),
+    body("category").optional().trim().isIn(["general", "billing", "technical", "feature", "bug"]),
     body("sentiment").optional().trim().isIn(["positive", "neutral", "negative"]),
     body("assignedAgent")
       .optional({ values: "null" })

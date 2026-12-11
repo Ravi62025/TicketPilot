@@ -3,19 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { Ticket, FileText, ArrowRight } from "lucide-react";
 import Button from "../components/Button";
 import Input from "../components/Input";
-import Select from "../components/Select";
 import Card from "../components/Card";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { ticketAPI } from "../api/tickets";
-
-const CATEGORIES = [
-  { value: "general", label: "General" },
-  { value: "billing", label: "Billing" },
-  { value: "technical", label: "Technical" },
-  { value: "feature", label: "Feature Request" },
-  { value: "bug", label: "Bug Report" },
-];
 
 export default function NewTicket() {
   const navigate = useNavigate();
@@ -25,7 +16,6 @@ export default function NewTicket() {
   const [formData, setFormData] = useState({
     subject: "",
     description: "",
-    category: "general",
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -54,24 +44,26 @@ export default function NewTicket() {
       const res = await ticketAPI.create({
         subject: formData.subject,
         description: formData.description,
-        category: formData.category,
       });
       toast({ type: "success", message: res.data.message || "Ticket created" });
       navigate(`/tickets/${res.data.data._id}`);
     } catch (error) {
       const data = error.response?.data;
+      // Always surface a visible message for any server or network error.
+      const serverMessage =
+        data?.message ||
+        (Array.isArray(data?.errors)
+          ? data.errors.map((err) => err.msg).join("; ")
+          : "") ||
+        "Failed to create ticket";
       if (data?.errors) {
         const fieldErrors = {};
         data.errors.forEach((err) => {
           fieldErrors[err.path] = err.msg;
         });
         setErrors(fieldErrors);
-      } else {
-        toast({
-          type: "error",
-          message: data?.message || "Failed to create ticket",
-        });
       }
+      toast({ type: "error", message: serverMessage });
     } finally {
       setSubmitting(false);
     }
@@ -119,23 +111,6 @@ export default function NewTicket() {
             )}
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Category
-            </label>
-            <Select
-              name="category"
-              value={formData.category}
-              onChange={handleChange}
-            >
-              {CATEGORIES.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </Select>
-          </div>
-
           <div className="pt-4 flex justify-end">
             <Button
               variant="primary"
@@ -149,7 +124,8 @@ export default function NewTicket() {
         </form>
 
         <p className="mt-4 text-sm text-slate-500">
-          This ticket will be created under your account ({user?.email}).
+          The ticket will be classified automatically (category, priority,
+          sentiment) and created under your account ({user?.email}).
         </p>
       </Card>
     </div>

@@ -48,6 +48,7 @@ export default function TicketDetail() {
   const [agents, setAgents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
+  const [correctingLabels, setCorrectingLabels] = useState(false);
   const [draft, setDraft] = useState({});
 
   useEffect(() => {
@@ -64,6 +65,9 @@ export default function TicketDetail() {
       setDraft({
         ...res.data.data,
         assignedAgent: res.data.data.assignedAgent?._id || null,
+        category: res.data.data.category || "general",
+        priority: res.data.data.priority || "medium",
+        sentiment: res.data.data.sentiment || "neutral",
       });
     } catch (error) {
       toast({ type: "error", message: "Failed to load ticket" });
@@ -111,13 +115,41 @@ export default function TicketDetail() {
       setDraft({
         ...res.data.data,
         assignedAgent: res.data.data.assignedAgent?._id || null,
+        category: res.data.data.category || "general",
+        priority: res.data.data.priority || "medium",
+        sentiment: res.data.data.sentiment || "neutral",
       });
       setEditing(false);
+      setCorrectingLabels(false);
       toast({ type: "success", message: "Ticket updated" });
     } catch (error) {
       toast({
         type: "error",
         message: error.response?.data?.message || "Update failed",
+      });
+    }
+  };
+
+  const handleSaveLabels = async () => {
+    try {
+      const res = await ticketAPI.update(id, {
+        category: draft.category,
+        priority: draft.priority,
+        sentiment: draft.sentiment,
+      });
+      setTicket(res.data.data);
+      setDraft({
+        ...res.data.data,
+        category: res.data.data.category || "general",
+        priority: res.data.data.priority || "medium",
+        sentiment: res.data.data.sentiment || "neutral",
+      });
+      setCorrectingLabels(false);
+      toast({ type: "success", message: "Labels updated" });
+    } catch (error) {
+      toast({
+        type: "error",
+        message: error.response?.data?.message || "Failed to update labels",
       });
     }
   };
@@ -142,6 +174,23 @@ export default function TicketDetail() {
     isAdmin ||
     isAgent ||
     (isCustomer && ticket.status === "open" && ticket.customer._id === user.id);
+
+  const canEditLabels = isAgent || isAdmin;
+
+  // Reload while AI labelling is pending; stops after 40 seconds.
+  useEffect(() => {
+    if (!ticket || ticket.aiStatus !== "pending") return;
+    if (Date.now() - new Date(ticket.createdAt).getTime() > 40000) return;
+    const timer = setInterval(() => {
+      if (Date.now() - new Date(ticket.createdAt).getTime() > 40000) {
+        clearInterval(timer);
+        return;
+      }
+      loadTicket();
+    }, 4000);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ticket?.aiStatus, ticket?._id]);
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -364,21 +413,109 @@ export default function TicketDetail() {
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <Tag className="h-4 w-4 text-slate-400" />
-                  <span className="font-medium">{ticket.priority}</span>
-                  <Badge variant={PRIORITY_BADGE[ticket.priority]} className="ml-auto">
-                    Priority
-                  </Badge>
+                  <Badge variant="default">{ticket.category}</Badge>
+                  {ticket.aiStatus === "done" && (
+                    <Badge variant="primary" className="text-[10px] ml-1">
+                      AI suggested
+                    </Badge>
+                  )}
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <Target className="h-4 w-4 text-slate-400" />
-                  <span>{ticket.category}</span>
+                  <Badge variant={PRIORITY_BADGE[ticket.priority]} className="ml-auto">
+                    {ticket.priority}
+                  </Badge>
+                  {ticket.aiStatus === "done" && (
+                    <Badge variant="primary" className="text-[10px] ml-1">
+                      AI suggested
+                    </Badge>
+                  )}
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <TrendingUp className="h-4 w-4 text-slate-400" />
                   <Badge variant={SENTIMENT_BADGE[ticket.sentiment]}>
                     {ticket.sentiment}
                   </Badge>
+                  {ticket.aiStatus === "done" && (
+                    <Badge variant="primary" className="text-[10px] ml-1">
+                      AI suggested
+                    </Badge>
+                  )}
                 </div>
+                {canEditLabels && (
+                  <>
+                    <div className="pt-2 border-t border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => setCorrectingLabels(!correctingLabels)}
+                        className="text-xs text-indigo-600 hover:text-indigo-800 underline underline-offset-4 font-medium py-1 px-2 rounded hover:bg-indigo-50 transition-colors"
+                      >
+                        {correctingLabels ? "Cancel" : "Correct labels"}
+                      </button>
+                    </div>
+                    {correctingLabels && (
+                      <div className="mt-3 space-y-2">
+                        <div>
+                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                            Category
+                          </label>
+                          <Select
+                            value={draft.category}
+                            onChange={(e) => handleChange("category", e.target.value)}
+                            className="w-full"
+                          >
+                            {["general", "billing", "technical", "feature", "bug"].map(
+                              (c) => (
+                                <option key={c} value={c}>
+                                  {c.charAt(0).toUpperCase() + c.slice(1)}
+                                </option>
+                              )
+                            )}
+                          </Select>
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                            Priority
+                          </label>
+                          <Select
+                            value={draft.priority}
+                            onChange={(e) => handleChange("priority", e.target.value)}
+                            className="w-full"
+                          >
+                            {["low", "medium", "high", "urgent"].map((p) => (
+                              <option key={p} value={p}>
+                                {p.charAt(0).toUpperCase() + p.slice(1)}
+                              </option>
+                            ))}
+                          </Select>
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                            Sentiment
+                          </label>
+                          <Select
+                            value={draft.sentiment}
+                            onChange={(e) => handleChange("sentiment", e.target.value)}
+                            className="w-full"
+                          >
+                            {["positive", "neutral", "negative"].map((s) => (
+                              <option key={s} value={s}>
+                                {s.charAt(0).toUpperCase() + s.slice(1)}
+                              </option>
+                            ))}
+                          </Select>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleSaveLabels}
+                          className="w-full py-2 px-3 text-xs font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition-colors"
+                        >
+                          Save labels
+                        </button>
+                      </div>
+                    )}
+                  </>
+                )}
                 <div className="pt-3 border-t border-slate-100">
                   <div className="flex items-center gap-3 mb-2">
                     <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center">

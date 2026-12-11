@@ -12,18 +12,20 @@ import {
   HelpCircle,
   ShieldAlert,
   BarChart3,
+  FileText,
   LogOut,
   ChevronLeft,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const navItems = [
-  { name: "Dashboard", icon: LayoutDashboard, to: "/preview" },
+  { name: "Dashboard", icon: LayoutDashboard, to: "/" },
   { name: "Tickets", icon: Ticket, to: "/tickets" },
   { name: "Support", icon: Headphones, to: "/support" },
-  { name: "Help Center", icon: HelpCircle, to: "/help" },
+  { name: "Help Center", icon: HelpCircle, to: "/help-center" },
   { name: "Analytics", icon: BarChart3, to: "/analytics" },
   { name: "Admin", icon: ShieldAlert, to: "/admin" },
+  { name: "Articles", icon: FileText, to: "/admin/articles" },
 ];
 
 export default function Layout({ children }) {
@@ -83,7 +85,11 @@ export default function Layout({ children }) {
         </div>
         <nav className="mt-4 px-3 space-y-1" aria-label="Main navigation">
           {navItems
-            .filter((item) => item.name !== "Admin" || user?.role === "admin")
+            .filter(
+              (item) =>
+                !["Admin", "Articles"].includes(item.name) ||
+                user?.role === "admin"
+            )
             .map((item) => (
             <button
               key={item.name}
