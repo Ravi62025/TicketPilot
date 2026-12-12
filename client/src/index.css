@@ -87,3 +87,22 @@
 .toast-enter {
   animation: slideIn 0.3s ease-out forwards;
 }
+
+/* Slim scrollbar for the auto-growing composer textarea. */
+.composer-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.composer-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.composer-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+.composer-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.composer-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}

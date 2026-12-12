@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { Send, User as UserIcon, Clock, MessageCircle } from "lucide-react";
 import Button from "./Button";
-import Input from "./Input";
 import MessageBubble from "./MessageBubble";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -35,9 +34,10 @@ import { ticketAPI } from "../api/tickets";
  *   (Today, Yesterday), and dedupes messages. Removes listeners on
  *   unmount/leave and clears stale typing.
  */
-export default function Chat({ ticketId, className = "" }) {
+export default function Chat({ ticketId, className = "", draft = null }) {
   const { user } = useAuth();
   const messagesContainerRef = useRef(null);
+  const composerRef = useRef(null);
   const typingTimeoutsRef = useRef({});
   const typingThrottleTimeoutRef = useRef(null);
   const typingStopTimeoutRef = useRef(null);
@@ -48,6 +48,20 @@ export default function Chat({ ticketId, className = "" }) {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  // Whenever the parent supplies a new draft (identified by a changing draft.id),
+  // replace the composer text with it, focus the composer, move the cursor to the
+  // start and scroll the textarea to the top so the greeting is visible first.
+  useEffect(() => {
+    if (!draft) return;
+    setInput(draft.text || "");
+    const el = composerRef.current;
+    if (el) {
+      el.focus();
+      el.setSelectionRange(0, 0);
+      el.scrollTop = 0;
+    }
+  }, [draft]);
 
   // Scroll the message list container to the bottom (no page-level scrollIntoView).
   const scrollToBottom = useCallback(() => {
@@ -323,8 +337,10 @@ export default function Chat({ ticketId, className = "" }) {
 
       {/* Composer */}
       <div className="px-4 py-3 border-t border-slate-200 bg-white">
-        <form onSubmit={handleSend} className="flex gap-2">
-          <Input
+        <form onSubmit={handleSend} className="flex items-end gap-2">
+          <textarea
+            ref={composerRef}
+            rows={1}
             placeholder="Type a message…"
             value={input}
             onChange={(e) => {
@@ -334,9 +350,11 @@ export default function Chat({ ticketId, className = "" }) {
             onBlur={handleStopTyping}
             onKeyDown={handleKeyDown}
             disabled={!user}
+            className="block w-full rounded-xl border border-slate-200 bg-white text-brand-text placeholder-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-rows resize-none overflow-y-auto composer-scrollbar"
+            style={{ height: "130px" }}
           />
-          <Button variant="primary" type="submit" disabled={!input.trim() || !user}>
-            <Send className="h-4 w-4" />
+          <Button variant="primary" type="submit" className="h-12 w-12 rounded-xl p-0" disabled={!input.trim() || !user}>
+            <Send className="h-5 w-5 text-white" />
           </Button>
         </form>
       </div>

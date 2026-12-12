@@ -9,6 +9,7 @@ import {
   TrendingUp,
   Edit2,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import Button from "../components/Button";
 import Card from "../components/Card";
@@ -16,6 +17,7 @@ import Badge from "../components/Badge";
 import Input from "../components/Input";
 import Select from "../components/Select";
 import Chat from "../components/Chat";
+import DraftBox from "../components/DraftBox";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { ticketAPI } from "../api/tickets";
@@ -50,6 +52,12 @@ export default function TicketDetail() {
   const [editing, setEditing] = useState(false);
   const [correctingLabels, setCorrectingLabels] = useState(false);
   const [draft, setDraft] = useState({});
+  const [aiDraft, setAiDraft] = useState(null);
+
+  const handleSendDraft = (draftObj) => {
+    if (!draftObj || !draftObj.text.trim()) return;
+    setAiDraft(draftObj);
+  };
 
   useEffect(() => {
     loadTicket();
@@ -154,6 +162,21 @@ export default function TicketDetail() {
     }
   };
 
+  // Reload while AI labelling is pending; stops after 40 seconds.
+  useEffect(() => {
+    if (!ticket || ticket.aiStatus !== "pending") return;
+    if (Date.now() - new Date(ticket.createdAt).getTime() > 40000) return;
+    const timer = setInterval(() => {
+      if (Date.now() - new Date(ticket.createdAt).getTime() > 40000) {
+        clearInterval(timer);
+        return;
+      }
+      loadTicket();
+    }, 4000);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ticket?.aiStatus, ticket?._id]);
+
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center">
@@ -176,21 +199,6 @@ export default function TicketDetail() {
     (isCustomer && ticket.status === "open" && ticket.customer._id === user.id);
 
   const canEditLabels = isAgent || isAdmin;
-
-  // Reload while AI labelling is pending; stops after 40 seconds.
-  useEffect(() => {
-    if (!ticket || ticket.aiStatus !== "pending") return;
-    if (Date.now() - new Date(ticket.createdAt).getTime() > 40000) return;
-    const timer = setInterval(() => {
-      if (Date.now() - new Date(ticket.createdAt).getTime() > 40000) {
-        clearInterval(timer);
-        return;
-      }
-      loadTicket();
-    }, 4000);
-    return () => clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ticket?.aiStatus, ticket?._id]);
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -396,8 +404,19 @@ export default function TicketDetail() {
               <h3 className="text-lg font-semibold text-brand-text mb-4">
                 Conversation
               </h3>
-              <Chat ticketId={ticket._id} />
+              <Chat ticketId={ticket._id} draft={aiDraft} />
             </Card>
+            {(isAgent || isAdmin) && (
+              <Card className="p-6">
+                <h3 className="text-lg font-semibold text-brand-text mb-4">
+                  AI Reply Draft
+                </h3>
+                <p className="text-sm text-slate-500 mb-4">
+                  Generate a reply draft from relevant help articles.
+                </p>
+                <DraftBox ticketId={ticket._id} onDraftReady={handleSendDraft} />
+              </Card>
+            )}
           </div>
 
           <div className="lg:col-span-1 space-y-6">
@@ -411,37 +430,27 @@ export default function TicketDetail() {
                     {ticket.status.replace("_", " ")}
                   </Badge>
                 </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <Tag className="h-4 w-4 text-slate-400" />
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="text-xs font-medium text-slate-500">Category</span>
                   <Badge variant="default">{ticket.category}</Badge>
-                  {ticket.aiStatus === "done" && (
-                    <Badge variant="primary" className="text-[10px] ml-1">
-                      AI suggested
-                    </Badge>
-                  )}
                 </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <Target className="h-4 w-4 text-slate-400" />
-                  <Badge variant={PRIORITY_BADGE[ticket.priority]} className="ml-auto">
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="text-xs font-medium text-slate-500">Priority</span>
+                  <Badge variant={PRIORITY_BADGE[ticket.priority]}>
                     {ticket.priority}
                   </Badge>
-                  {ticket.aiStatus === "done" && (
-                    <Badge variant="primary" className="text-[10px] ml-1">
-                      AI suggested
-                    </Badge>
-                  )}
                 </div>
-                <div className="flex items-center gap-3 text-sm">
-                  <TrendingUp className="h-4 w-4 text-slate-400" />
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="text-xs font-medium text-slate-500">Sentiment</span>
                   <Badge variant={SENTIMENT_BADGE[ticket.sentiment]}>
                     {ticket.sentiment}
                   </Badge>
-                  {ticket.aiStatus === "done" && (
-                    <Badge variant="primary" className="text-[10px] ml-1">
-                      AI suggested
-                    </Badge>
-                  )}
                 </div>
+                {ticket.aiStatus === "done" && (
+                  <div className="flex items-center gap-1 text-xs text-indigo-600 mt-1">
+                    <Sparkles className="h-3 w-3" /> AI suggested
+                  </div>
+                )}
                 {canEditLabels && (
                   <>
                     <div className="pt-2 border-t border-slate-100">

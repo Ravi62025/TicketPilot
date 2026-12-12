@@ -10,6 +10,8 @@ const ticketAPI = {
   messages: {
     list: (ticketId) => api.get(`/api/tickets/${ticketId}/messages`),
   },
+  // Agent/admin: generate an AI reply draft for a ticket conversation
+  generateAIDraft: (id, config) => api.post(`/api/tickets/${id}/ai-reply-draft`, {}, config),
 };
 
 export { ticketAPI };
