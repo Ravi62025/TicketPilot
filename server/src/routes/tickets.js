@@ -22,14 +22,36 @@ router.get(
 router.get(
   "/",
   [
-    query("page").optional().isInt({ min: 1 }).toInt(),
-    query("limit").optional().isInt({ min: 1, max: 100 }).toInt(),
-    query("search").optional().trim(),
-    query("status").optional().trim().isIn(["open", "in_progress", "resolved", "closed"]),
-    query("priority").optional().trim().isIn(["low", "medium", "high", "urgent"]),
-    query("category").optional().trim(),
-    query("assignedAgent").optional().trim(),
-    query("sort").optional().trim(),
+    query("page").optional({ checkFalsy: true }).isInt({ min: 1 }).toInt(),
+    query("limit").optional({ checkFalsy: true }).isInt({ min: 1, max: 100 }).toInt(),
+    query("search").optional({ checkFalsy: true }).trim(),
+    query("status")
+      .optional({ checkFalsy: true })
+      .trim()
+      .isIn(["open", "in_progress", "resolved", "closed"])
+      .withMessage("Invalid status"),
+    query("priority")
+      .optional({ checkFalsy: true })
+      .trim()
+      .isIn(["low", "medium", "high", "urgent"])
+      .withMessage("Invalid priority"),
+    query("category")
+      .optional({ checkFalsy: true })
+      .trim()
+      .isIn(["general", "billing", "technical", "feature", "bug"])
+      .withMessage("Invalid category"),
+    query("assignedAgent")
+      .optional({ checkFalsy: true })
+      .trim()
+      .custom((value) => {
+        if (value === "me" || value === "unassigned") {
+          return true;
+        }
+        // Must be a valid Mongo ObjectId.
+        return /^[0-9a-fA-F]{24}$/.test(value);
+      })
+      .withMessage("assignedAgent must be 'me', 'unassigned' or a valid Mongo id"),
+    query("sort").optional({ checkFalsy: true }).trim(),
   ],
   listTickets
 );

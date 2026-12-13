@@ -1,11 +1,5 @@
 import {
   Ticket,
-  Users,
-  Headphones,
-  MessageSquare,
-  BarChart3,
-  ShieldCheck,
-  Clock,
   Plus,
 } from "lucide-react";
 import Button from "../components/Button";
@@ -27,7 +21,7 @@ const statuses = [
 ];
 
 export default function Preview() {
-  const { toast, toasts } = useToast();
+  const { toast } = useToast();
   const [modalOpen, setModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 

@@ -76,7 +76,7 @@ export default function Chat({ ticketId, className = "", draft = null }) {
     try {
       const res = await ticketAPI.messages.list(ticketId);
       setMessages(res.data.data || []);
-    } catch (err) {
+    } catch {
       setError("Failed to load conversation history");
     } finally {
       setLoading(false);

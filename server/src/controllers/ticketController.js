@@ -107,10 +107,24 @@ exports.listTickets = async (req, res) => {
       filter.customer = req.user.id;
     }
 
+    // Staff-only: support "me" and "unassigned" shortcuts for assignedAgent.
+    let assignedAgentFilter = assignedAgent;
+    if (assignedAgent === "me") {
+      assignedAgentFilter = req.user.id;
+    } else if (assignedAgent === "unassigned") {
+      assignedAgentFilter = null;
+    }
+
     if (status) filter.status = status;
     if (priority) filter.priority = priority;
     if (category) filter.category = category;
-    if (assignedAgent) filter.assignedAgent = assignedAgent;
+    if (assignedAgentFilter !== undefined) {
+      if (assignedAgentFilter === null) {
+        filter.assignedAgent = null;
+      } else {
+        filter.assignedAgent = assignedAgentFilter;
+      }
+    }
 
     if (search) {
       const safeSearch = String(search).slice(0, 100);
@@ -273,6 +287,9 @@ exports.updateTicket = async (req, res) => {
       if (req.body.subject !== undefined) ticket.subject = req.body.subject;
       if (req.body.description !== undefined) ticket.description = req.body.description;
     } else {
+      // Capture previous status before any assignment so we can detect transitions.
+      const previousStatus = ticket.status;
+
       // Validate assignedAgent separately (no await inside a loop)
       if (req.body.assignedAgent !== undefined) {
         if (req.body.assignedAgent === null) {
@@ -309,6 +326,22 @@ exports.updateTicket = async (req, res) => {
 
       if (labelFieldsChanged) {
         ticket.aiStatus = "corrected";
+      }
+
+      // Set/clear resolvedAt based on status transitions. Only staff can change status.
+      const now = new Date();
+      if (
+        previousStatus !== ticket.status &&
+        (ticket.status === "resolved" || ticket.status === "closed")
+      ) {
+        if (!ticket.resolvedAt) {
+          ticket.resolvedAt = now;
+        }
+      } else if (
+        previousStatus !== ticket.status &&
+        (ticket.status === "open" || ticket.status === "in_progress")
+      ) {
+        ticket.resolvedAt = null;
       }
     }
 

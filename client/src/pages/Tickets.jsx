@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import {
   Ticket,
   Search,
@@ -9,6 +9,7 @@ import {
   Tag,
   ChevronLeft,
   ChevronRight,
+  Users,
 } from "lucide-react";
 import Button from "../components/Button";
 import Card from "../components/Card";
@@ -52,72 +53,159 @@ const SORT_OPTIONS = [
   { value: "createdAt_desc", label: "Newest first" },
   { value: "createdAt_asc", label: "Oldest first" },
 ];
+const ASSIGNED_OPTIONS = [
+  { value: "", label: "All" },
+  { value: "unassigned", label: "Unassigned" },
+  { value: "me", label: "Me" },
+];
+
+const PAGE_SIZE = 10;
 
 export default function Tickets() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
   const { toast } = useToast();
 
   const [tickets, setTickets] = useState([]);
   const [pagination, setPagination] = useState({
     page: 1,
-    limit: 10,
+    limit: PAGE_SIZE,
     total: 0,
     pages: 0,
   });
-  const [filters, setFilters] = useState({
-    search: "",
-    status: "",
-    priority: "",
-    sort: "updatedAt_desc",
-  });
   const [loading, setLoading] = useState(false);
+  const [localSearch, setLocalSearch] = useState(searchParams.get("search") || "");
+  const requestIdRef = useRef(0);
+  const searchTimerRef = useRef(null);
 
   const isCustomer = user?.role === "customer";
 
+  // Current page derived from the URL (default 1). page=abc or page=0 → 1.
+  const rawPage = parseInt(searchParams.get("page") || "1", 10);
+  const page = Number.isNaN(rawPage) || rawPage < 1 ? 1 : rawPage;
+
+  // Filters derive from the URL — single source of truth.
+  const filters = {
+    search: searchParams.get("search") || "",
+    status: searchParams.get("status") || "",
+    priority: searchParams.get("priority") || "",
+    assignedAgent: searchParams.get("assignedAgent") || "",
+    sort: searchParams.get("sort") || "updatedAt_desc",
+  };
+
+  // Keep the search box in sync with the URL (e.g. Back button, links).
+  useEffect(() => {
+    setLocalSearch(searchParams.get("search") || "");
+  }, [searchParams.get("search")]);
+
+  // Debounce the search box: write typed text to the URL after 300ms.
+  useEffect(() => {
+    if (searchTimerRef.current) {
+      clearTimeout(searchTimerRef.current);
+    }
+    searchTimerRef.current = setTimeout(() => {
+      // Skip if the URL already holds this value (e.g. Back button synced it).
+      if (localSearch === (searchParams.get("search") || "")) {
+        return;
+      }
+      updateUrl({ search: localSearch });
+    }, 300);
+    return () => {
+      if (searchTimerRef.current) {
+        clearTimeout(searchTimerRef.current);
+      }
+    };
+  }, [localSearch]);
+
   const fetchTickets = async () => {
+    requestIdRef.current += 1;
+    const currentRequestId = requestIdRef.current;
     setLoading(true);
     try {
       const params = {
-        page: pagination.page,
+        page,
         limit: pagination.limit,
         ...(filters.search && { search: filters.search }),
         ...(filters.status && { status: filters.status }),
         ...(filters.priority && { priority: filters.priority }),
+        ...(filters.assignedAgent && { assignedAgent: filters.assignedAgent }),
         ...(filters.sort && { sort: filters.sort }),
       };
       const res = await ticketAPI.list(params);
+      // Ignore stale responses from superseded requests.
+      if (currentRequestId !== requestIdRef.current) {
+        return;
+      }
       setTickets(res.data.data);
       setPagination((prev) => ({ ...prev, ...res.data.pagination }));
-    } catch (error) {
+    } catch {
+      if (currentRequestId !== requestIdRef.current) {
+        return;
+      }
       toast({ type: "error", message: "Failed to load tickets" });
     } finally {
-      setLoading(false);
+      // Only clear loading for the latest request.
+      if (currentRequestId === requestIdRef.current) {
+        setLoading(false);
+      }
     }
   };
 
+  // Single fetch effect driven only by the URL query string.
   useEffect(() => {
     fetchTickets();
-  }, [filters.search, filters.status, filters.priority, pagination.page, pagination.limit]);
+  }, [searchParams.toString()]);
+
+  // Clamp the URL page to the last page if it exceeds the server's page count.
+  useEffect(() => {
+    if (pagination.pages > 0 && page > pagination.pages) {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("page", String(pagination.pages));
+        return next;
+      }, { replace: true });
+    }
+  }, [pagination.pages, page]);
+
+  const updateUrl = (updates) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      // Reset to page 1 whenever a filter changes.
+      next.delete("page");
+      Object.entries(updates).forEach(([key, value]) => {
+        if (value) {
+          next.set(key, value);
+        } else {
+          next.delete(key);
+        }
+      });
+      return next;
+    }, { replace: true });
+  };
 
   const handleSearch = (e) => {
-    setFilters({ ...filters, search: e.target.value });
-    setPagination({ ...pagination, page: 1 });
+    setLocalSearch(e.target.value);
   };
 
   const handleFilterChange = (key, value) => {
-    setFilters({ ...filters, [key]: value });
-    setPagination({ ...pagination, page: 1 });
+    updateUrl({ [key]: value });
   };
 
   const handleSortChange = (e) => {
-    setFilters({ ...filters, sort: e.target.value });
-    setPagination({ ...pagination, page: 1 });
+    updateUrl({ sort: e.target.value });
   };
 
-  const goToPage = (page) => {
-    setPagination({ ...pagination, page });
+  const goToPage = (nextPage) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set("page", String(nextPage));
+      return next;
+    });
   };
+
+  const showingFrom = (page - 1) * pagination.limit + 1;
+  const showingTo = Math.min(page * pagination.limit, pagination.total);
 
   // Simple customer view: list of their own tickets
   if (isCustomer) {
@@ -142,7 +230,7 @@ export default function Tickets() {
           </div>
           <Input
             placeholder="Search subject or description…"
-            value={filters.search}
+            value={localSearch}
             onChange={handleSearch}
           />
         </Card>
@@ -216,22 +304,22 @@ export default function Tickets() {
         {pagination.pages > 1 && (
           <div className="flex items-center justify-between">
             <div className="text-sm text-slate-500">
-              Showing {((pagination.page - 1) * pagination.limit) + 1} to {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} tickets
+              Showing {showingFrom} to {showingTo} of {pagination.total} tickets
             </div>
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
-                disabled={pagination.page === 1}
-                onClick={() => goToPage(pagination.page - 1)}
+                disabled={page === 1}
+                onClick={() => goToPage(page - 1)}
               >
                 <ChevronLeft className="h-4 w-4" />
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                disabled={pagination.page === pagination.pages}
-                onClick={() => goToPage(pagination.page + 1)}
+                disabled={page === pagination.pages}
+                onClick={() => goToPage(page + 1)}
               >
                 <ChevronRight className="h-4 w-4" />
               </Button>
@@ -263,7 +351,7 @@ export default function Tickets() {
             </div>
             <Input
               placeholder="Search subject or description…"
-              value={filters.search}
+              value={localSearch}
               onChange={handleSearch}
             />
           </div>
@@ -287,6 +375,19 @@ export default function Tickets() {
             </div>
             <Select value={filters.priority} onChange={(e) => handleFilterChange("priority", e.target.value)}>
               {PRIORITY_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </Select>
+          </div>
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <Users className="h-4 w-4 text-slate-400" />
+              <span className="text-sm font-medium text-slate-600">Assigned</span>
+            </div>
+            <Select value={filters.assignedAgent} onChange={(e) => handleFilterChange("assignedAgent", e.target.value)}>
+              {ASSIGNED_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>
                   {o.label}
                 </option>
@@ -390,22 +491,22 @@ export default function Tickets() {
       {pagination.pages > 1 && (
         <div className="flex items-center justify-between">
           <div className="text-sm text-slate-500">
-            Showing {((pagination.page - 1) * pagination.limit) + 1} to {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} tickets
+            Showing {showingFrom} to {showingTo} of {pagination.total} tickets
           </div>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="sm"
-              disabled={pagination.page === 1}
-              onClick={() => goToPage(pagination.page - 1)}
+              disabled={page === 1}
+              onClick={() => goToPage(page - 1)}
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
             <Button
               variant="outline"
               size="sm"
-              disabled={pagination.page === pagination.pages}
-              onClick={() => goToPage(pagination.page + 1)}
+              disabled={page === pagination.pages}
+              onClick={() => goToPage(page + 1)}
             >
               <ChevronRight className="h-4 w-4" />
             </Button>

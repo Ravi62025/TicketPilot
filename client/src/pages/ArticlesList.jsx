@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { Trash2, Edit2, Search, Plus } from "lucide-react";
 import Button from "../components/Button";
 import Card from "../components/Card";
-import Input from "../components/Input";
 import Badge from "../components/Badge";
 import EmptyState from "../components/EmptyState";
 import { useToast } from "../context/ToastContext";
@@ -28,7 +27,7 @@ export default function ArticlesList() {
     try {
       const res = await articleAPI.adminList({ limit: 100 });
       setArticles(res.data.data || []);
-    } catch (error) {
+    } catch {
       toast({ type: "error", message: "Failed to load articles" });
       setArticles([]);
     } finally {
@@ -42,7 +41,7 @@ export default function ArticlesList() {
       await articleAPI.remove(id);
       toast({ type: "success", message: "Article deleted" });
       setArticles((prev) => prev.filter((a) => a._id !== id));
-    } catch (error) {
+    } catch {
       toast({ type: "error", message: "Delete failed" });
     }
   };

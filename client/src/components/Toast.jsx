@@ -16,7 +16,7 @@ const variantClasses = {
 };
 
 export default function Toast() {
-  const { toast, toasts, dismiss } = useToast();
+  const { dismiss, toasts } = useToast();
 
   useEffect(() => {
     document.body.style.overflow = "";

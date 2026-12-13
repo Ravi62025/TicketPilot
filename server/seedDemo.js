@@ -290,6 +290,19 @@ const seedDemo = async ({ reset = false } = {}) => {
     const createdAt = daysAgo(days);
     const updatedAt = new Date(createdAt.getTime() + Math.floor(Math.random() * 3) * 86400000);
 
+    // resolvedAt: a realistic time after createdAt for resolved/closed tickets.
+    let resolvedAt = null;
+    if (t.status === "resolved" || t.status === "closed") {
+      resolvedAt = new Date(
+        createdAt.getTime() + Math.floor(Math.random() * 3 * 24 * 60 * 60000)
+      );
+      // Make sure resolvedAt is not after updatedAt if updatedAt is earlier.
+      if (updatedAt > resolvedAt) {
+        resolvedAt = new Date(updatedAt.getTime() - 60 * 60000);
+        if (resolvedAt <= createdAt) resolvedAt = new Date(createdAt.getTime() + 60 * 60000);
+      }
+    }
+
     const result = await Ticket.collection.insertOne({
       subject: t.subject,
       description: t.description,
@@ -300,6 +313,7 @@ const seedDemo = async ({ reset = false } = {}) => {
       category: t.category,
       sentiment: t.sentiment,
       aiStatus: "pending",
+      resolvedAt,
       createdAt,
       updatedAt,
     });

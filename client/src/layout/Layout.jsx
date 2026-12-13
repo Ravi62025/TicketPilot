@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState} from "react";
 import { useNavigate, Outlet } from "react-router-dom";
 import {
   Menu,
@@ -14,7 +14,6 @@ import {
   BarChart3,
   FileText,
   LogOut,
-  ChevronLeft,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
@@ -28,21 +27,11 @@ const navItems = [
   { name: "Articles", icon: FileText, to: "/admin/articles" },
 ];
 
-export default function Layout({ children }) {
+export default function Layout() {
   const navigate = useNavigate();
-  const { user, logout, loading } = useAuth();
+  const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const handleSignOut = () => {
     logout();

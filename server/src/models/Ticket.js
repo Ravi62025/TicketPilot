@@ -35,6 +35,7 @@ const ticketSchema = new mongoose.Schema(
       enum: ["pending", "done", "failed", "corrected"],
       default: "pending",
     },
+    resolvedAt: { type: Date, default: null },
   },
   { timestamps: true }
 );

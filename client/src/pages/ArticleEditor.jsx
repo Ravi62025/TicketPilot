@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Edit2, Trash2, ArrowLeft, Plus } from "lucide-react";
+import {
+  Trash2,
+  ArrowLeft,
+  Plus,
+} from "lucide-react";
 import Button from "../components/Button";
 import Card from "../components/Card";
 import Input from "../components/Input";
 import Select from "../components/Select";
-import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { articleAPI } from "../api/articles";
 
@@ -23,7 +26,6 @@ const CATEGORIES = [
 export default function ArticleEditor() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
   const { toast } = useToast();
 
   const isEdit = !!id;
@@ -74,7 +76,7 @@ export default function ArticleEditor() {
           isPublished: a.isPublished !== undefined ? a.isPublished : true,
         });
       }
-    } catch (error) {
+    } catch {
       toast({ type: "error", message: "Failed to load article" });
       navigate("/admin/articles");
     } finally {
@@ -155,7 +157,7 @@ export default function ArticleEditor() {
       await articleAPI.remove(id);
       toast({ type: "success", message: "Article deleted" });
       navigate("/admin/articles");
-    } catch (error) {
+    } catch {
       toast({ type: "error", message: "Delete failed" });
     }
   };

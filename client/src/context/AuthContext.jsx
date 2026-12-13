@@ -13,7 +13,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await authAPI.me();
       setUser(res.data.user);
-    } catch (error) {
+    } catch {
       setUser(null);
     } finally {
       setLoading(false);
@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }) => {
   const logout = async () => {
     try {
       await authAPI.logout();
-    } catch (error) {
+    } catch {
       // ignore errors on logout
     }
     setUser(null);

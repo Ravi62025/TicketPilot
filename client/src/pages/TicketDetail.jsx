@@ -4,9 +4,6 @@ import {
   Ticket,
   User,
   Clock,
-  Tag,
-  Target,
-  TrendingUp,
   Edit2,
   ShieldCheck,
   Sparkles,
@@ -77,7 +74,7 @@ export default function TicketDetail() {
         priority: res.data.data.priority || "medium",
         sentiment: res.data.data.sentiment || "neutral",
       });
-    } catch (error) {
+    } catch {
       toast({ type: "error", message: "Failed to load ticket" });
       navigate("/tickets");
     } finally {

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { Search, BookOpen, Tag, Clock, ArrowRight, Sparkles } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Search, BookOpen, Clock, ArrowRight, Sparkles } from "lucide-react";
 import Button from "../components/Button";
 import Card from "../components/Card";
 import Badge from "../components/Badge";
@@ -42,7 +42,7 @@ export default function HelpCenter() {
         new Set((res.data.data || []).map((a) => a.category).filter(Boolean))
       ).sort();
       setCategories(cats);
-    } catch (error) {
+    } catch {
       setCategories([]);
     }
   };
@@ -56,7 +56,7 @@ export default function HelpCenter() {
       const res = await articleAPI.search(query, 10);
       setResults(res.data.data || []);
       setFallback(!!res.data.fallback);
-    } catch (error) {
+    } catch {
       toast({ type: "error", message: "Search failed" });
       setResults([]);
     } finally {

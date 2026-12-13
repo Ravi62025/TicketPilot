@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { BookOpen, Clock, Tag, ArrowLeft, Sparkles } from "lucide-react";
+import {
+  Clock,
+  ArrowLeft,
+  Sparkles,
+} from "lucide-react";
 import Button from "../components/Button";
 import Card from "../components/Card";
 import Badge from "../components/Badge";
-import EmptyState from "../components/EmptyState";
 import { useToast } from "../context/ToastContext";
 import { articleAPI } from "../api/articles";
 
@@ -24,7 +27,7 @@ export default function ArticleDetail() {
     try {
       const res = await articleAPI.get(id);
       setArticle(res.data.data);
-    } catch (error) {
+    } catch {
       toast({ type: "error", message: "Article not found" });
       navigate("/help-center");
     } finally {
