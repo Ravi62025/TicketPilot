@@ -22,7 +22,7 @@ exports.listMessages = async (req, res) => {
     const hasAccess =
       req.user.role === "admin" ||
       req.user.role === "agent" ||
-      ticket.customer.toString() === req.user.id;
+      String(ticket.customer) === String(req.user.id);
 
     if (!hasAccess) {
       return res.status(403).json({ success: false, message: "Forbidden" });

@@ -61,6 +61,36 @@ const ASSIGNED_OPTIONS = [
 
 const PAGE_SIZE = 10;
 
+// Escape a user search term so it can be safely turned into a RegExp.
+// Plain JavaScript; never builds HTML strings.
+const escapeSearch = (search) =>
+  String(search).slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Build React elements that highlight every match of `search` inside `text`.
+// Never uses dangerouslySetInnerHTML.
+const highlightMatch = (text, search) => {
+  if (!search || !text) return text;
+  // The capture group makes split() keep the matches: they sit at odd indexes.
+  const parts = String(text).split(
+    new RegExp(`(${escapeSearch(search)})`, "gi")
+  );
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className="bg-yellow-200">
+        {part}
+      </mark>
+    ) : (
+      part
+    )
+  );
+};
+
+// True when the search term matches the subject.
+const subjectMatchesSearch = (subject, search) => {
+  if (!search || !subject) return false;
+  return new RegExp(escapeSearch(search), "i").test(subject);
+};
+
 export default function Tickets() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -450,8 +480,17 @@ export default function Tickets() {
                   <tr key={t._id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4">
                       <Link to={`/tickets/${t._id}`} className="font-medium text-brand-text hover:underline">
-                        {t.subject}
+                        {subjectMatchesSearch(t.subject, filters.search)
+                          ? highlightMatch(t.subject, filters.search)
+                          : t.subject}
                       </Link>
+                      {filters.search &&
+                        !subjectMatchesSearch(t.subject, filters.search) &&
+                        t.description && (
+                          <div className="text-xs text-slate-500 mt-1">
+                            {t.description ? highlightMatch(t.description, filters.search) : null}
+                          </div>
+                        )}
                     </td>
                     <td className="px-6 py-4 text-sm text-slate-600">
                       {t.customer?.name || "Unknown"}

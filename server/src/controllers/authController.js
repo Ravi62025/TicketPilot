@@ -25,7 +25,9 @@ exports.register = async (req, res) => {
     if (existing) {
       return res.status(400).json({
         success: false,
-        message: "Email already registered",
+        message: existing.isActive === false
+          ? "This email is associated with a deactivated account"
+          : "Email already registered",
       });
     }
 
@@ -75,6 +77,13 @@ exports.login = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: "Invalid email or password",
+      });
+    }
+
+    if (user.isActive === false) {
+      return res.status(403).json({
+        success: false,
+        message: "Your account has been deactivated.",
       });
     }
 

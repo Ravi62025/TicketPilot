@@ -6,6 +6,31 @@ const { validationResult } = require("express-validator");
 const escapeRegex = (text) =>
   text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+// Return a trimmed description snippet for list results, never the whole
+// description. When a search term matches the description, return about 80
+// characters around the match; otherwise return the first 80 characters.
+const buildDescriptionSnippet = (description, search) => {
+  if (!description) return null;
+  const text = String(description);
+  if (search) {
+    const safeSearch = String(search).slice(0, 100);
+    const escaped = escapeRegex(safeSearch);
+    const re = new RegExp(escaped, "i");
+    const match = text.match(re);
+    if (match) {
+      const { index } = match;
+      const start = Math.max(0, index - 40);
+      const end = Math.min(text.length, index + match[0].length + 40);
+      let snippet = text.slice(start, end);
+      if (start > 0) snippet = "…" + snippet;
+      if (end < text.length) snippet = snippet + "…";
+      return snippet;
+    }
+    return null;
+  }
+  return text.slice(0, 80).trimEnd() || null;
+};
+
 const ALLOWED_SORTS = [
   "createdAt_desc",
   "createdAt_asc",
@@ -71,7 +96,7 @@ const classifyInBackground = async (ticketId, subject, description) => {
  */
 exports.listAgents = async (req, res) => {
   try {
-    const agents = await User.find({ role: "agent" }).select("name email").sort({ name: 1 });
+    const agents = await User.find({ role: "agent", isActive: { $ne: false } }).select("name email").sort({ name: 1 });
     return res.json({ success: true, data: agents });
   } catch (error) {
     console.error(error);
@@ -150,9 +175,16 @@ exports.listTickets = async (req, res) => {
       Ticket.countDocuments(filter),
     ]);
 
+    // List results never return the whole description; include a trimmed
+    // snippet (search-aware when a search term is active) instead.
+    const ticketList = tickets.map((ticket) => ({
+      ...ticket.toObject(),
+      description: buildDescriptionSnippet(ticket.description, search),
+    }));
+
     return res.json({
       success: true,
-      data: tickets,
+      data: ticketList,
       pagination: {
         page: pageNum,
         limit: limitNum,
@@ -180,7 +212,7 @@ exports.getTicket = async (req, res) => {
       return res.status(404).json({ success: false, message: "Ticket not found" });
     }
 
-    if (req.user.role === "customer" && ticket.customer._id.toString() !== req.user.id) {
+    if (req.user.role === "customer" && String(ticket.customer._id) !== String(req.user.id)) {
       return res.status(403).json({ success: false, message: "Forbidden" });
     }
 
@@ -270,7 +302,7 @@ exports.updateTicket = async (req, res) => {
     }
 
     if (req.user.role === "customer") {
-      if (ticket.customer.toString() !== req.user.id) {
+      if (String(ticket.customer) !== String(req.user.id)) {
         return res.status(403).json({ success: false, message: "Forbidden" });
       }
       if (ticket.status !== "open") {

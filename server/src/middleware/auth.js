@@ -1,9 +1,13 @@
 const jwt = require("jsonwebtoken");
+const User = require("../models/User");
 
 /**
- * Auth middleware: verifies the JWT in the httpOnly cookie and attaches req.user.
+ * Auth middleware: verifies the JWT in the httpOnly cookie, then loads the user
+ * from the database on every request so deactivation takes effect immediately.
+ * Uses the role from the database (not the token) and rejects missing or
+ * deactivated users with 401.
  */
-const auth = (req, res, next) => {
+const auth = async (req, res, next) => {
   try {
     const token = req.cookies.token;
     if (!token) {
@@ -11,9 +15,19 @@ const auth = (req, res, next) => {
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = { id: decoded.id, email: decoded.email, role: decoded.role };
+
+    const user = await User.findById(decoded.id).select("name email role isActive");
+    if (!user) {
+      return res.status(401).json({ success: false, message: "User not found" });
+    }
+    if (user.isActive === false) {
+      return res.status(401).json({ success: false, message: "Your account has been deactivated" });
+    }
+
+      req.user = { id: user._id.toString(), name: user.name, email: user.email, role: user.role };
     next();
-  } catch (error) {
+  } 
+  catch (error) {
     return res.status(401).json({ success: false, message: "Invalid or expired token" });
   }
 };

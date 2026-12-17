@@ -16,10 +16,10 @@ const JANE_EMAIL = "jane@example.com";
 const DEMO_CUSTOMER_EMAILS = [JOHN_EMAIL, JANE_EMAIL];
 
 const users = [
-  { name: "Admin User", email: ADMIN_EMAIL, password: "Admin@123", role: "admin" },
-  { name: "Agent Smith", email: AGENT_EMAIL, password: "Agent@123", role: "agent" },
-  { name: "John Customer", email: JOHN_EMAIL, password: "Customer@123", role: "customer" },
-  { name: "Jane Customer", email: JANE_EMAIL, password: "Customer@123", role: "customer" },
+  { name: "Admin User", email: ADMIN_EMAIL, password: "Admin@123", role: "admin", isActive: true },
+  { name: "Agent Smith", email: AGENT_EMAIL, password: "Agent@123", role: "agent", isActive: true },
+  { name: "John Customer", email: JOHN_EMAIL, password: "Customer@123", role: "customer", isActive: true },
+  { name: "Jane Customer", email: JANE_EMAIL, password: "Customer@123", role: "customer", isActive: true },
 ];
 
 const tickets = [

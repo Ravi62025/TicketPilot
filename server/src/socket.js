@@ -1,5 +1,6 @@
 const { Server } = require("socket.io");
 const jwt = require("jsonwebtoken");
+const User = require("./models/User");
 const Message = require("./models/Message");
 const Ticket = require("./models/Ticket");
 
@@ -16,6 +17,12 @@ const getCookie = (cookieHeader, name) => {
 };
 
 const MAX_BODY_LENGTH = 2000;
+
+/** Disconnect all open sockets for a given user id (any role). Uses the
+ * user:<id> room joined on connection instead of a tracked socket map. */
+const disconnectUser = (userId) => {
+  io.in(`user:${userId}`).disconnectSockets(true);
+};
 
 /**
  * Simple per-user rate limiter for socket events.
@@ -75,11 +82,21 @@ function initSocket(httpServer) {
       }
 
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+      const dbUser = await User.findById(decoded.id).select(
+        "name email role isActive"
+      );
+      if (!dbUser) {
+        return next(new Error("User not found"));
+      }
+      if (dbUser.isActive === false) {
+        return next(new Error("Your account has been deactivated"));
+      }
       socket.user = {
-        id: decoded.id,
-        name: decoded.name,
-        email: decoded.email,
-        role: decoded.role,
+        id: dbUser._id.toString(),
+        name: dbUser.name,
+        email: dbUser.email,
+        role: dbUser.role,
       };
       next();
     } catch (error) {
@@ -94,6 +111,9 @@ function initSocket(httpServer) {
   io.on("connection", (socket) => {
     const { user } = socket;
     socket.ticketRoom = null;
+    // Join each socket to a room named after the user id so we can disconnect
+    // all of a user's sockets at once when they are deactivated (any role).
+    socket.join(`user:${socket.user.id}`);
 
     /**
      * Client asks to join a ticket's conversation room.
@@ -104,7 +124,8 @@ function initSocket(httpServer) {
     socket.on("joinTicket", async (payload, callback) => {
       const done = safeCallback(callback);
       try {
-        const ticketId = payload && typeof payload === "object" ? payload.ticketId : undefined;
+        const ticketId =
+          payload && typeof payload === "object" ? payload.ticketId : undefined;
 
         if (!ticketId || typeof ticketId !== "string") {
           return done({ success: false, message: "Invalid ticket id" });
@@ -118,7 +139,7 @@ function initSocket(httpServer) {
         const hasAccess =
           user.role === "admin" ||
           user.role === "agent" ||
-          ticket.customer.toString() === user.id;
+          String(ticket.customer) === String(user.id);
 
         if (!hasAccess) {
           return done({
@@ -185,7 +206,7 @@ function initSocket(httpServer) {
         const hasAccess =
           user.role === "admin" ||
           user.role === "agent" ||
-          ticket.customer.toString() === user.id;
+          String(ticket.customer) === String(user.id);
 
         if (!hasAccess) {
           return done({
@@ -289,4 +310,4 @@ function getIO() {
   return io;
 }
 
-module.exports = { initSocket, getIO };
+module.exports = { initSocket, getIO, disconnectUser };

@@ -1,42 +1,76 @@
-import { useState} from "react";
-import { useNavigate, Outlet } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, Outlet, useLocation } from "react-router-dom";
 import {
   Menu,
   X,
   Search,
-  Bell,
   User,
   LayoutDashboard,
   Ticket,
-  Headphones,
   HelpCircle,
-  ShieldAlert,
-  BarChart3,
   FileText,
   LogOut,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import ErrorBoundary from "../components/ErrorBoundary";
 
-const navItems = [
+const adminNavItems = [
   { name: "Dashboard", icon: LayoutDashboard, to: "/" },
   { name: "Tickets", icon: Ticket, to: "/tickets" },
-  { name: "Support", icon: Headphones, to: "/support" },
   { name: "Help Center", icon: HelpCircle, to: "/help-center" },
-  { name: "Analytics", icon: BarChart3, to: "/analytics" },
-  { name: "Admin", icon: ShieldAlert, to: "/admin" },
   { name: "Articles", icon: FileText, to: "/admin/articles" },
+  { name: "Users", icon: User, to: "/admin/users" },
 ];
+
+const agentNavItems = [
+  { name: "Dashboard", icon: LayoutDashboard, to: "/" },
+  { name: "Tickets", icon: Ticket, to: "/tickets" },
+  { name: "Help Center", icon: HelpCircle, to: "/help-center" },
+];
+
+const customerNavItems = [
+  { name: "Dashboard", icon: LayoutDashboard, to: "/" },
+  { name: "My Tickets", icon: Ticket, to: "/tickets" },
+  { name: "Help Center", icon: HelpCircle, to: "/help-center" },
+];
+
+const navItemsByRole = {
+  admin: adminNavItems,
+  agent: agentNavItems,
+  customer: customerNavItems,
+};
+
+// Map a route path to its human-readable page name for the top bar title.
+const pageTitle = (pathname) => {
+  if (pathname === "/") return "Dashboard";
+  if (pathname === "/tickets") return "Tickets";
+  if (pathname === "/tickets/new") return "New ticket";
+  if (pathname.startsWith("/tickets/")) return "Ticket details";
+  if (pathname.startsWith("/help-center")) return "Help Center";
+  if (pathname.startsWith("/admin/articles")) return "Articles";
+  if (pathname.startsWith("/admin/users")) return "Users";
+  return "TicketPilot";
+};
 
 export default function Layout() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
+  const navItems = user ? navItemsByRole[user.role] || customerNavItems : [];
+  const location = useLocation();
 
   const handleSignOut = () => {
     logout();
     navigate("/login");
     setSidebarOpen(false);
+  };
+
+  const handleSearchKeyDown = (e) => {
+    if (e.key === "Enter") {
+      navigate(`/tickets?search=${encodeURIComponent(searchQuery)}`);
+    }
   };
 
   const displayUser = user
@@ -73,13 +107,7 @@ export default function Layout() {
           </button>
         </div>
         <nav className="mt-4 px-3 space-y-1" aria-label="Main navigation">
-          {navItems
-            .filter(
-              (item) =>
-                !["Admin", "Articles"].includes(item.name) ||
-                user?.role === "admin"
-            )
-            .map((item) => (
+          {navItems.map((item) => (
             <button
               key={item.name}
               onClick={() => {
@@ -128,7 +156,7 @@ export default function Layout() {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="text-sm font-semibold text-brand-text">Dashboard</h1>
+            <h1 className="text-sm font-semibold text-brand-text">{pageTitle(location.pathname)}</h1>
           </div>
           <div className="flex items-center gap-4">
             <div className="hidden md:flex items-center">
@@ -137,16 +165,12 @@ export default function Layout() {
                 <input
                   type="text"
                   placeholder="Search tickets…"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={handleSearchKeyDown}
                   className="input input-sm pl-9 pr-3 w-48"
                 />
               </div>
-              <button
-                type="button"
-                className="ml-3 rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 relative"
-              >
-                <Bell className="h-5 w-5" />
-                <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-danger"></span>
-              </button>
             </div>
             <div className="hidden md:flex items-center gap-3">
               <div className="rounded-full bg-indigo-50 p-1.5">
@@ -164,7 +188,7 @@ export default function Layout() {
 
         {/* Page content */}
         <main className="flex-1 overflow-y-auto bg-brand-bg p-4 md:p-6">
-          <Outlet />
+          <ErrorBoundary key={location.pathname}><Outlet /></ErrorBoundary>
         </main>
       </div>
     </div>

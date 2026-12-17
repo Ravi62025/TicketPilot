@@ -43,6 +43,7 @@ app.use("/api/tickets", require("./routes/messages"));
 app.use("/api/tickets", require("./routes/aiReply"));
 app.use("/api/help-articles", require("./routes/helpArticles"));
 app.use("/api", require("./routes/analytics"));
+app.use("/api/users", require("./routes/users"));
 
 const PORT = process.env.PORT || 5000;
 

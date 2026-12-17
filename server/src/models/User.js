@@ -11,6 +11,7 @@ const userSchema = new mongoose.Schema(
       enum: ["customer", "agent", "admin"],
       default: "customer",
     },
+    isActive: { type: Boolean, default: true },
     avatar: { type: String, default: "" },
   },
   { timestamps: true }
