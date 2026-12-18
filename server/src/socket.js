@@ -99,7 +99,7 @@ function initSocket(httpServer) {
         role: dbUser.role,
       };
       next();
-    } catch (error) {
+    } catch (_error) {
       return next(new Error("Invalid or expired token"));
     }
   });
@@ -153,7 +153,7 @@ function initSocket(httpServer) {
         socket.ticketRoom = `ticket:${ticketId}`;
 
         return done({ success: true, ticketId });
-      } catch (error) {
+      } catch (_error) {
         return done({ success: false, message: "Server error" });
       }
     });
@@ -229,8 +229,8 @@ function initSocket(httpServer) {
         io.to(`ticket:${ticketId}`).emit("newMessage", populated);
 
         return done({ success: true, message: populated });
-      } catch (error) {
-        console.error(error);
+      } catch (_error) {
+        console.error(_error);
         return done({ success: false, message: "Server error" });
       }
     });
@@ -255,7 +255,7 @@ function initSocket(httpServer) {
           userName: user.name,
         });
         return done({ success: true });
-      } catch (error) {
+      } catch (_error) {
         return done({ success: false, message: "Server error" });
       }
     });
@@ -273,7 +273,7 @@ function initSocket(httpServer) {
           userId: user.id,
         });
         return done({ success: true });
-      } catch (error) {
+      } catch (_error) {
         return done({ success: false, message: "Server error" });
       }
     });
@@ -290,7 +290,7 @@ function initSocket(httpServer) {
           socket.ticketRoom = null;
         }
         return done({ success: true });
-      } catch (error) {
+      } catch (_error) {
         return done({ success: false, message: "Server error" });
       }
     });

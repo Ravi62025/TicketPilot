@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    services:
+      # Not used: tests run against mongodb-memory-server (in-memory).
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install server dependencies
+        working-directory: server
+        run: npm ci
+
+      - name: Run server lint
+        working-directory: server
+        run: npm run lint
+
+      - name: Run server tests
+        working-directory: server
+        run: npm test
+        env:
+          NODE_ENV: test
+          JWT_SECRET: test-secret-key-at-least-32-chars!!
+          CLIENT_URL: http://localhost:5173
+          GEMINI_API_KEY: test-key
+          AI_MODEL: test-model
+          GENERATION_MODEL: test-model
+          EMBEDDING_MODEL: test-model
+
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install client dependencies
+        working-directory: client
+        run: npm ci
+
+      - name: Run client lint (errors only)
+        working-directory: client
+        run: npm run lint:errors
+
+      - name: Build client
+        working-directory: client
+        run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096

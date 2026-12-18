@@ -29,7 +29,7 @@ router.post(
   [
     body("name").trim().notEmpty().withMessage("Name is required").isLength({ max: 100 }).withMessage("Name must be under 100 characters"),
     body("email").trim().toLowerCase().isEmail().withMessage("Valid email is required"),
-    body("password").isString().isLength({ min: 6 }).withMessage("Password must be at least 6 characters"),
+    body("password").isString().isLength({ min: 8 }).withMessage("Password must be at least 8 characters"),
   ],
   createUser
 );
