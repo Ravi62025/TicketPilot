@@ -26,8 +26,7 @@ const auth = async (req, res, next) => {
 
       req.user = { id: user._id.toString(), name: user.name, email: user.email, role: user.role };
     next();
-  } 
-  catch (error) {
+  } catch (_error) {
     return res.status(401).json({ success: false, message: "Invalid or expired token" });
   }
 };

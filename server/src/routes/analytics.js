@@ -1,5 +1,5 @@
 const express = require("express");
-const { query, validationResult } = require("express-validator");
+const { query } = require("express-validator");
 const { auth, allowRoles } = require("../middleware/auth");
 const rateLimit = require("express-rate-limit");
 const { getAnalytics } = require("../controllers/analyticsController");

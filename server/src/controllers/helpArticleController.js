@@ -37,10 +37,11 @@ exports.listArticles = async (req, res) => {
     if (tag) filter.tags = tag;
     if (search) {
       const safe = String(search).slice(0, 100);
+      const escaped = escapeRegex(safe);
       filter.$or = [
-        { title: { $regex: safe, $options: "i" } },
-        { content: { $regex: safe, $options: "i" } },
-        { summary: { $regex: safe, $options: "i" } },
+        { title: { $regex: escaped, $options: "i" } },
+        { content: { $regex: escaped, $options: "i" } },
+        { summary: { $regex: escaped, $options: "i" } },
       ];
     }
 
@@ -61,11 +62,18 @@ exports.listArticles = async (req, res) => {
       data: articles,
       pagination: { page: pageNum, limit: limitNum, total, pages: Math.ceil(total / limitNum) },
     });
-  } catch (error) {
+  } catch (_error) {
     console.error("List articles failed: internal server error");
     return res.status(500).json({ success: false, message: "Server error" });
   }
 };
+
+/**
+ * Escape user input before using it in a MongoDB $regex to prevent
+ * NoSQL injection via regex metacharacters.
+ */
+const escapeRegex = (text) =>
+  text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
  * GET /api/help-articles/admin
@@ -101,7 +109,7 @@ exports.listArticlesAdmin = async (req, res) => {
       data: articles,
       pagination: { page: pageNum, limit: limitNum, total, pages: Math.ceil(total / limitNum) },
     });
-  } catch (error) {
+  } catch (_error) {
     console.error("List admin articles failed: internal server error");
     return res.status(500).json({ success: false, message: "Server error" });
   }
@@ -123,8 +131,8 @@ exports.getArticle = async (req, res) => {
       return res.status(404).json({ success: false, message: "Article not found" });
     }
     return res.json({ success: true, data: article });
-  } catch (error) {
-    if (error.kind === "ObjectId") {
+  } catch (_error) {
+    if (_error.kind === "ObjectId") {
       return res.status(404).json({ success: false, message: "Article not found" });
     }
     console.error("Get article failed: internal server error");
@@ -180,7 +188,7 @@ exports.createArticle = async (req, res) => {
         count: indexResult.count,
         failed: indexResult.failed,
       };
-    } catch (indexError) {
+    } catch (_indexError) {
       // Indexing failure must not fail article creation. Article data is safe;
       // chunks can be re-indexed later via the update endpoint.
       indexing = { status: "failed", count: 0, failed: 0 };
@@ -196,7 +204,7 @@ exports.createArticle = async (req, res) => {
       data: populated,
       indexing,
     });
-  } catch (error) {
+  } catch (_error) {
     console.error("Error creating article: internal server error");
     return res.status(500).json({ success: false, message: "Server error" });
   }
@@ -257,7 +265,7 @@ exports.updateArticle = async (req, res) => {
           count: indexResult.count,
           failed: indexResult.failed,
         };
-      } catch (indexError) {
+      } catch (_indexError) {
         // Indexing failure must not fail the metadata update. Article data is safe.
         indexing = { status: "failed", count: 0, failed: 0 };
       }
@@ -273,8 +281,8 @@ exports.updateArticle = async (req, res) => {
       data: populated,
       indexing,
     });
-  } catch (error) {
-    if (error.kind === "ObjectId") {
+  } catch (_error) {
+    if (_error.kind === "ObjectId") {
       return res.status(404).json({ success: false, message: "Article not found" });
     }
     console.error("Error updating article: internal server error");
@@ -303,7 +311,7 @@ exports.deleteArticle = async (req, res) => {
     try {
       await deleteChunks(article._id);
       chunksDeleted = true;
-    } catch (chunkError) {
+    } catch (_chunkError) {
       // Do not delete the article if chunk removal failed — that would
       // leave orphaned chunks without a parent article.
       return res.status(500).json({ success: false, message: "Server error" });
@@ -316,8 +324,8 @@ exports.deleteArticle = async (req, res) => {
     await HelpArticle.findByIdAndDelete(req.params.id);
 
     return res.json({ success: true, message: "Article deleted" });
-  } catch (error) {
-    if (error.kind === "ObjectId") {
+  } catch (_error) {
+    if (_error.kind === "ObjectId") {
       return res.status(404).json({ success: false, message: "Article not found" });
     }
     console.error("Error deleting article: internal server error");
@@ -348,6 +356,7 @@ exports.semanticSearch = async (req, res) => {
     }
     const safeQuery = String(query).slice(0, 500);
     const limitNum = Math.min(Math.max(parseInt(limitRaw, 10), 1), 20);
+    const escapedQuery = escapeRegex(safeQuery);
 
     const embedding = await generateEmbedding(safeQuery);
     const results = [];
@@ -416,9 +425,9 @@ exports.semanticSearch = async (req, res) => {
     const textResults = await HelpArticle.find({
       isPublished: true,
       $or: [
-        { title: { $regex: safeQuery, $options: "i" } },
-        { content: { $regex: safeQuery, $options: "i" } },
-        { summary: { $regex: safeQuery, $options: "i" } },
+        { title: { $regex: escapedQuery, $options: "i" } },
+        { content: { $regex: escapedQuery, $options: "i" } },
+        { summary: { $regex: escapedQuery, $options: "i" } },
       ],
     }).limit(limitNum);
 
@@ -440,7 +449,7 @@ exports.semanticSearch = async (req, res) => {
       query: safeQuery,
       fallback: !vectorSearchUsed,
     });
-  } catch (error) {
+  } catch (_error) {
     // Log safely — never log the query text, article content, or API key.
     console.error("Search failed: internal error");
     // Graceful fallback: pure text search if vector search isn't configured.
@@ -450,12 +459,13 @@ exports.semanticSearch = async (req, res) => {
       const safeQuery = String(bodyQuery2 || queryParam2 || "").slice(0, 500);
       const limitRaw = (req.body && req.body.limit) !== undefined ? req.body.limit : req.query.limit;
       const limitNum = Math.min(Math.max(parseInt(limitRaw, 10), 1), 20);
+      const escapedQuery = escapeRegex(safeQuery);
       const articles = await HelpArticle.find({
         isPublished: true,
         $or: [
-          { title: { $regex: safeQuery, $options: "i" } },
-          { content: { $regex: safeQuery, $options: "i" } },
-          { summary: { $regex: safeQuery, $options: "i" } },
+          { title: { $regex: escapedQuery, $options: "i" } },
+          { content: { $regex: escapedQuery, $options: "i" } },
+          { summary: { $regex: escapedQuery, $options: "i" } },
         ],
       }).limit(limitNum);
       return res.json({
@@ -464,7 +474,7 @@ exports.semanticSearch = async (req, res) => {
         query: safeQuery,
         fallback: true,
       });
-    } catch (fallbackError) {
+    } catch (_fallbackError) {
       console.error("Search fallback failed: internal error");
       return res.status(500).json({ success: false, message: "Search failed" });
     }

@@ -1,49 +1,16 @@
 require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
-const cookieParser = require("cookie-parser");
-const helmet = require("helmet");
-const mongoose = require("mongoose");
 const connectDB = require("./config/db");
+const app = require("./app");
 const { initSocket } = require("./socket");
 
-const app = express();
-
-// Middleware
-app.use(express.json());
-app.use(cookieParser());
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    credentials: true,
-  })
-);
-app.use(helmet());
-
-// Health check API
-app.get("/health", (req, res) => {
-  const dbState = mongoose.connection.readyState;
-  const states = { 0: "disconnected", 1: "connected", 2: "connecting", 3: "disconnecting" };
-  res.status(200).json({
-    success: true,
-    message: "Server is healthy",
-    database: states[dbState] || "unknown",
-  });
-});
-
-// Root route
-app.get("/", (req, res) => {
-  res.status(200).json({ success: true, message: "TicketPilot API" });
-});
-
-// Routes will be mounted here
-app.use("/api/auth", require("./routes/auth"));
-app.use("/api/tickets", require("./routes/tickets"));
-app.use("/api/tickets", require("./routes/messages"));
-app.use("/api/tickets", require("./routes/aiReply"));
-app.use("/api/help-articles", require("./routes/helpArticles"));
-app.use("/api", require("./routes/analytics"));
-app.use("/api/users", require("./routes/users"));
+// Refuse to start in production if JWT_SECRET is missing or shorter than 32 chars.
+if (
+  process.env.NODE_ENV === "production" &&
+  (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
+) {
+  console.error("Fatal: JWT_SECRET must be set and at least 32 characters in production");
+  process.exit(1);
+}
 
 const PORT = process.env.PORT || 5000;
 

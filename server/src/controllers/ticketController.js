@@ -98,8 +98,8 @@ exports.listAgents = async (req, res) => {
   try {
     const agents = await User.find({ role: "agent", isActive: { $ne: false } }).select("name email").sort({ name: 1 });
     return res.json({ success: true, data: agents });
-  } catch (error) {
-    console.error(error);
+  } catch (_error) {
+    console.error(_error);
     return res.status(500).json({ success: false, message: "Server error" });
   }
 };
@@ -192,8 +192,8 @@ exports.listTickets = async (req, res) => {
         pages: Math.ceil(total / limitNum),
       },
     });
-  } catch (error) {
-    console.error(error);
+  } catch (_error) {
+    console.error(_error);
     return res.status(500).json({ success: false, message: "Server error" });
   }
 };
@@ -279,7 +279,7 @@ exports.createTicket = async (req, res) => {
       message: "Ticket created",
       data: populated,
     });
-  } catch (error) {
+  } catch (_error) {
     return res.status(500).json({ success: false, message: "Server error" });
   }
 };

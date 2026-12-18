@@ -81,7 +81,7 @@ const logAIError = (label, info) => {
  * Returns { success, draft, sources, noRelevant } or
  *         { success: false, message, retryable }.
  */
-exports.generateReplyDraft = async ({ ticketId, question, conversation, userId, customerName, agentName }) => {
+exports.generateReplyDraft = async ({ question, conversation, userId, customerName, agentName }) => {
   // Rate limit: 20 drafts per hour per user
   if (!draftLimiter(userId)) {
     return {

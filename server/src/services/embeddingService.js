@@ -166,7 +166,7 @@ exports.reindexArticle = async (article) => {
         { $set: { chunkCount: 0, lastIndexedAt: new Date() } },
         { upsert: false }
       );
-    } catch (dbError) {
+    } catch (_dbError) {
       // Do not swallow database errors that affect indexing consistency.
       return { status: "failed", count: 0, failed: 0 };
     }
@@ -190,7 +190,7 @@ exports.reindexArticle = async (article) => {
         { $set: { chunkCount: 0, lastIndexedAt: new Date() } },
         { upsert: false }
       );
-    } catch (dbError) {
+    } catch (_dbError) {
       return { status: "failed", count: 0, failed: 0 };
     }
     return { status: "complete", count: 0, failed: 0 };
@@ -223,7 +223,7 @@ exports.reindexArticle = async (article) => {
   let session;
   try {
     session = await mongoose.startSession();
-  } catch (sessionError) {
+  } catch (_sessionError) {
     // Cannot create a session — transactions unsupported on this deployment.
     // Preserve existing chunks and report failure.
     return { status: "failed", count: 0, failed: chunks.length };
@@ -234,7 +234,7 @@ exports.reindexArticle = async (article) => {
       await ArticleChunk.deleteMany({ article: article._id }).session(session);
       await ArticleChunk.insertMany(docs, { ordered: true, session });
     });
-  } catch (txError) {
+  } catch (_txError) {
     // withTransaction exhausted its retry policy. The final commit outcome
     // may be uncertain — old chunks may or may not have been replaced. Do not
     // claim they were preserved.
@@ -242,7 +242,7 @@ exports.reindexArticle = async (article) => {
   } finally {
     try {
       await session.endSession();
-    } catch (endError) {
+    } catch (_endError) {
       // Session end failure does not affect chunk data or commit outcome.
     }
   }
