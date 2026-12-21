@@ -5,4 +5,5 @@ module.exports = {
   forceExit: true,
   detectOpenHandles: true,
   testTimeout: 120000,
+  setupFiles: ["<rootDir>/tests/setupEnv.js"],
 };

@@ -127,7 +127,7 @@ When an agent requests an AI reply draft (`POST /api/tickets/:id/ai-reply-draft`
 - JWT in httpOnly cookies (`secure` in production, `sameSite: lax`, 7-day max age).
 - Passwords hashed with bcrypt (salt 12); hashes never returned in responses.
 - Role and deactivation status are checked against the database on every authenticated request and every Socket.io connection.
-- Rate limiting on API, auth, analytics, ticket creation, AI drafts and chat messages.
+- Rate limiting on API, auth, signed-in semantic search (30/15min per IP plus 60/hour per user), analytics, ticket creation, AI drafts and chat messages.
 - express-validator input validation on all bodies and query parameters.
 - Escaped regex input for search endpoints.
 - helmet security headers.

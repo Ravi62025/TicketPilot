@@ -1,6 +1,7 @@
 const express = require("express");
 const { body, param, query } = require("express-validator");
 const { auth, allowRoles } = require("../middleware/auth");
+const { searchLimiter, searchUserLimiter } = require("../middleware/rateLimit");
 const {
   listArticles,
   listArticlesAdmin,
@@ -29,8 +30,11 @@ router.get(
 
 router.get(
   "/search",
+  searchLimiter,
+  auth,
+  searchUserLimiter,
   [
-    query("q").optional().trim(),
+    query("q").optional().trim().isLength({ max: 200 }).withMessage("Query must be 200 characters or fewer"),
     query("limit").optional().isInt({ min: 1, max: 20 }).toInt(),
   ],
   semanticSearch

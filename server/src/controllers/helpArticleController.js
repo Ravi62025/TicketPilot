@@ -354,7 +354,7 @@ exports.semanticSearch = async (req, res) => {
     if (!String(query).trim()) {
       return res.status(400).json({ success: false, message: "Query is required" });
     }
-    const safeQuery = String(query).slice(0, 500);
+    const safeQuery = String(query).slice(0, 200);
     const limitNum = Math.min(Math.max(parseInt(limitRaw, 10), 1), 20);
     const escapedQuery = escapeRegex(safeQuery);
 
@@ -456,7 +456,7 @@ exports.semanticSearch = async (req, res) => {
     try {
       const { query: bodyQuery2 } = req.body || {};
       const { q: queryParam2 } = req.query;
-      const safeQuery = String(bodyQuery2 || queryParam2 || "").slice(0, 500);
+      const safeQuery = String(bodyQuery2 || queryParam2 || "").slice(0, 200);
       const limitRaw = (req.body && req.body.limit) !== undefined ? req.body.limit : req.query.limit;
       const limitNum = Math.min(Math.max(parseInt(limitRaw, 10), 1), 20);
       const escapedQuery = escapeRegex(safeQuery);
