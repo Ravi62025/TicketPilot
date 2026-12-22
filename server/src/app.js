@@ -8,6 +8,15 @@ const expressJson = express.json({ limit: "100kb" });
 
 const app = express();
 
+// Trust proxy (e.g. behind a load balancer) so IP rate limits see real client addresses.
+const trustProxyRaw = process.env.TRUST_PROXY;
+if (trustProxyRaw !== undefined && trustProxyRaw !== "") {
+  const trustProxyNum = Number(trustProxyRaw);
+  if (!Number.isNaN(trustProxyNum)) {
+    app.set("trust proxy", trustProxyNum);
+  }
+}
+
 // Middleware
 app.use(expressJson);
 app.use(cookieParser());

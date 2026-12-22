@@ -56,8 +56,15 @@ export default function HelpCenter() {
       const res = await articleAPI.search(query, 10);
       setResults(res.data.data || []);
       setFallback(!!res.data.fallback);
-    } catch {
-      toast({ type: "error", message: "Search failed" });
+    } catch (err) {
+      const status = err.response?.status;
+      if (status === 401) {
+        toast({ type: "error", message: "Please sign in again to search articles." });
+      } else if (status === 429) {
+        toast({ type: "error", message: "Too many searches. Try again later." });
+      } else {
+        toast({ type: "error", message: "Search failed" });
+      }
       setResults([]);
     } finally {
       setLoading(false);
@@ -100,6 +107,7 @@ export default function HelpCenter() {
               placeholder="e.g. reset password, billing, integration"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              maxLength={200}
             />
           </div>
           <div className="md:w-64">
