@@ -354,4 +354,4 @@ TicketPilot/
 
 Released under the MIT License (see [`LICENSE`](LICENSE)).
 
-Author: Abhi Ranjan Kumar - [YOUR_GITHUB_PROFILE_URL]
+Author: Abhi Ranjan Kumar 
