@@ -336,7 +336,7 @@ export default function Users() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-brand-text">Users</h2>
-          <p className="text-slate-500 text-sm">
+          <p className="text-muted-ink text-sm">
             Manage team members and customer accounts
           </p>
         </div>
@@ -351,8 +351,8 @@ export default function Users() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Search className="h-4 w-4 text-slate-400" />
-              <span className="text-sm font-medium text-slate-600">Search</span>
+              <Search className="h-4 w-4 text-muted-ink" />
+              <span className="text-sm font-medium text-muted-ink">Search</span>
             </div>
             <Input
               placeholder="Search name or email…"
@@ -362,8 +362,8 @@ export default function Users() {
           </div>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Filter className="h-4 w-4 text-slate-400" />
-              <span className="text-sm font-medium text-slate-600">Role</span>
+              <Filter className="h-4 w-4 text-muted-ink" />
+              <span className="text-sm font-medium text-muted-ink">Role</span>
             </div>
             <Select
               value={filters.role}
@@ -378,8 +378,8 @@ export default function Users() {
           </div>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Clock className="h-4 w-4 text-slate-400" />
-              <span className="text-sm font-medium text-slate-600">Status</span>
+              <Clock className="h-4 w-4 text-muted-ink" />
+              <span className="text-sm font-medium text-muted-ink">Status</span>
             </div>
             <Select
               value={filters.status}
@@ -414,7 +414,7 @@ export default function Users() {
       {error && (
         <div className="flex items-center justify-center py-12 text-center">
           <EmptyState
-            icon={<AlertTriangle className="h-10 w-10 text-red-400" />}
+            icon={<AlertTriangle className="h-10 w-10 text-danger" />}
             title="Something went wrong"
             description={error}
             action={
@@ -430,7 +430,7 @@ export default function Users() {
       {!loading && !error && usersList.length === 0 && (
         <div className="space-y-6">
           <EmptyState
-            icon={<UsersIcon className="h-12 w-12 text-slate-300" />}
+            icon={<UsersIcon className="h-12 w-12 text-muted-ink" />}
             title="No users found"
             description="Try a different search or filter."
             action={
@@ -448,7 +448,7 @@ export default function Users() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100">
+                <tr className="border-b border-border">
                   <th className="px-6 py-3 label-caps">Name</th>
                   <th className="px-6 py-3 label-caps">Email</th>
                   <th className="px-6 py-3 label-caps">Role</th>
@@ -461,19 +461,19 @@ export default function Users() {
                 {usersList.map((u) => (
                   <tr
                     key={u._id}
-                    className="border-b border-slate-50 hover:bg-slate-50 transition-colors"
+                    className="border-b border-border hover:bg-ivory transition-colors"
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="rounded-full bg-indigo-50 p-1.5">
-                          <UserIcon className="h-4 w-4 text-indigo-600" />
+                        <div className="rounded-full bg-brand-navy/15 p-1.5 border border-brand-navy/30">
+                          <UserIcon className="h-4 w-4 text-brand-navy" />
                         </div>
                         <p className="text-sm font-medium text-brand-text truncate">
                           {u.name}
                         </p>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-600 truncate max-w-[220px]">
+                    <td className="px-6 py-4 text-sm text-muted-ink truncate max-w-[220px]">
                       {u.email}
                     </td>
                     <td className="px-6 py-4">
@@ -486,7 +486,7 @@ export default function Users() {
                         {u.isActive !== false ? "Active" : "Deactivated"}
                       </Badge>
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-500 text-right">
+                    <td className="px-6 py-4 text-sm text-muted-ink text-right">
                       {new Date(u.createdAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right">
@@ -501,7 +501,7 @@ export default function Users() {
                         </Button>
                       )}
                       {!canManage(u) && (
-                        <span className="text-xs text-slate-400" title={roleTooltip(u)}>
+                        <span className="text-xs text-muted-ink" title={roleTooltip(u)}>
                           {isOwnAccount(u) ? "You" : u.role === "admin" ? "Admin" : "—"}
                         </span>
                       )}
@@ -516,7 +516,7 @@ export default function Users() {
 
       {pagination.pages > 1 && (
         <div className="flex items-center justify-between">
-          <div className="text-sm text-slate-500">
+          <div className="text-sm text-muted-ink">
             Showing {showingFrom} to {showingTo} of {pagination.total} users
           </div>
           <div className="flex items-center gap-2">
@@ -547,7 +547,7 @@ export default function Users() {
             <p className="mt-1 text-xs text-danger">{formErrors._server}</p>
           )}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-muted-ink mb-1">
               Full name
             </label>
             <Input
@@ -560,11 +560,11 @@ export default function Users() {
             {formErrors.name && <p className="mt-1 text-xs text-danger">{formErrors.name}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-muted-ink mb-1">
               Email
             </label>
             <div className="relative">
-              <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+              <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-ink" />
               <Input
                 name="email"
                 placeholder="agent@company.com"
@@ -576,11 +576,11 @@ export default function Users() {
             {formErrors.email && <p className="mt-1 text-xs text-danger">{formErrors.email}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block text-sm font-medium text-muted-ink mb-1">
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+              <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-ink" />
               <Input
                 name="password"
                 type="password"
@@ -592,7 +592,7 @@ export default function Users() {
             </div>
             {formErrors.password && <p className="mt-1 text-xs text-danger">{formErrors.password}</p>}
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-ink">
             The new user will be created as an agent.
           </p>
           <div className="pt-4 flex justify-end gap-3">
@@ -623,7 +623,7 @@ export default function Users() {
           title={confirmTarget.isActive ? "Reactivate user?" : "Deactivate user?"}
         >
           <div className="space-y-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-muted-ink">
               {confirmTarget.isActive
                 ? `Reactivate "${confirmTarget.name}" so they can log in again?`
                 : `Deactivating "${confirmTarget.name}" will immediately end their session. They will not be able to log in, and any tickets assigned to them will become unassigned.`}

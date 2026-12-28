@@ -290,12 +290,11 @@ const seedDemo = async ({ reset = false } = {}) => {
     const createdAt = daysAgo(days);
     const updatedAt = new Date(createdAt.getTime() + Math.floor(Math.random() * 3) * 86400000);
 
-    // resolvedAt: a realistic time after createdAt for resolved/closed tickets.
+    // resolvedAt: a realistic time after createdAt for resolved/closed tickets (2-30 hours).
     let resolvedAt = null;
     if (t.status === "resolved" || t.status === "closed") {
-      resolvedAt = new Date(
-        createdAt.getTime() + Math.floor(Math.random() * 3 * 24 * 60 * 60000)
-      );
+      const hours = 2 + Math.floor(Math.random() * 28);
+      resolvedAt = new Date(createdAt.getTime() + hours * 60 * 60000);
       // Make sure resolvedAt is not after updatedAt if updatedAt is earlier.
       if (updatedAt > resolvedAt) {
         resolvedAt = new Date(updatedAt.getTime() - 60 * 60000);

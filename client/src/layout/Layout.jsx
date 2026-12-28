@@ -61,6 +61,7 @@ export default function Layout() {
 
   const navItems = user ? navItemsByRole[user.role] || customerNavItems : [];
   const location = useLocation();
+  const activePath = location.pathname;
 
   const handleSignOut = () => {
     logout();
@@ -72,6 +73,16 @@ export default function Layout() {
     if (e.key === "Enter") {
       navigate(`/tickets?search=${encodeURIComponent(searchQuery)}`);
     }
+  };
+
+  const initials = (name) => {
+    if (!name) return "?";
+    return name
+      .split(" ")
+      .map((part) => part.charAt(0))
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
   };
 
   const displayUser = user
@@ -88,82 +99,94 @@ export default function Layout() {
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar — deep navy flex column, user block pinned to bottom */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 border-r border-slate-100 bg-white shadow-soft transform transition-transform duration-300 ease-in-out ${
+        className={`flex flex-col fixed inset-y-0 left-0 z-40 w-64 border-r border-white/10 bg-brand-navy transform transition-transform duration-300 ease-in-out ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } md:relative md:translate-x-0`}
       >
         <div className="flex h-16 items-center justify-between px-6">
-          <span className="text-xl font-bold text-brand-text tracking-tight">
-            TicketPilot
-          </span>
+          <div className="flex items-center gap-2">
+            <LayoutDashboard className="h-5 w-5 text-brand-brass" />
+            <span className="font-serif text-xl font-bold text-white tracking-tight">
+              TicketPilot
+            </span>
+          </div>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="md:hidden rounded-xl p-1.5 text-white/70 hover:bg-white/10 hover:text-white transition-colors"
             aria-label="Close sidebar"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <nav className="mt-4 px-3 space-y-1" aria-label="Main navigation">
-          {navItems.map((item) => (
-            <button
-              key={item.name}
-              onClick={() => {
-                navigate(item.to);
-                setSidebarOpen(false);
-              }}
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
-            >
-              <item.icon className="h-5 w-5" />
-              {item.name}
-            </button>
-          ))}
+        <nav className="mt-4 px-3 space-y-1 flex-1" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const isActive = activePath === item.to || activePath.startsWith(item.to + "/");
+            return (
+              <button
+                key={item.name}
+                onClick={() => {
+                  navigate(item.to);
+                  setSidebarOpen(false);
+                }}
+                className={`relative flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-150 ${
+                  isActive
+                    ? "bg-white/10 text-white"
+                    : "text-ivory/70 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                {isActive && (
+                  <span
+                    className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-brand-brass"
+                    aria-hidden="true"
+                  />
+                )}
+                <item.icon className={`h-5 w-5 ${isActive ? "text-brand-brass" : "text-ivory/60"}`} />
+                {item.name}
+              </button>
+            );
+          })}
         </nav>
-        <div className="mt-auto p-6 border-t border-slate-100">
-          <div className="flex items-center gap-3">
-            <div className="rounded-full bg-indigo-50 p-1.5">
-              <User className="h-5 w-5 text-indigo-600" />
+        <div className="p-6 border-t border-white/10 shrink-0">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-9 w-9 flex items-center justify-center rounded-full bg-white/10 text-ivory text-xs font-semibold border border-white/10">
+              {initials(displayUser.name)}
             </div>
             <div className="overflow-hidden">
-              <p className="text-sm font-semibold text-brand-text truncate">
+              <p className="text-sm font-semibold text-white truncate">
                 {displayUser.name}
               </p>
-              <p className="text-xs text-slate-500 truncate">{displayUser.role}</p>
+              <p className="text-xs text-ivory/70 truncate">{displayUser.role}</p>
             </div>
           </div>
-          <Button
-            variant="secondary"
-            size="sm"
+          <button
+            type="button"
             onClick={handleSignOut}
-            className="w-full"
+            className="flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white border border-white/20 hover:bg-white/5 hover:text-white transition-colors"
           >
-            <LogOut className="h-4 w-4 mr-2" /> Sign out
-          </Button>
+            <LogOut className="h-4 w-4" /> Sign out
+          </button>
         </div>
       </aside>
 
       {/* Main content */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top bar */}
-        <header className="h-16 border-b border-slate-200 bg-white flex items-center justify-between px-6">
-          <div className="flex items-center gap-3">
+        {/* Top bar — white with hairline bottom border */}
+        <header className="h-16 border-b border-border bg-surface flex items-center justify-between px-6">
+          <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setSidebarOpen((prev) => !prev)}
-              className="md:hidden rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+              className="md:hidden rounded-xl p-2 text-muted-ink hover:bg-slate-100 hover:text-muted-ink"
               aria-label="Toggle sidebar"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="text-sm font-semibold text-brand-text">{pageTitle(location.pathname)}</h1>
-          </div>
-          <div className="flex items-center gap-4">
             <div className="hidden md:flex items-center">
               <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-ink" />
                 <input
                   type="text"
                   placeholder="Search tickets…"
@@ -174,16 +197,17 @@ export default function Layout() {
                 />
               </div>
             </div>
-            <div className="hidden md:flex items-center gap-3">
-              <div className="rounded-full bg-indigo-50 p-1.5">
-                <User className="h-5 w-5 text-indigo-600" />
-              </div>
-              <div className="text-right hidden md:block">
-                <p className="text-sm font-semibold text-brand-text">
-                  {displayUser.name}
-                </p>
-                <p className="text-xs text-slate-500">{displayUser.role}</p>
-              </div>
+            <h1 className="sr-only">{pageTitle(location.pathname)}</h1>
+          </div>
+          <div className="flex items-center gap-4 border-l border-border pl-6">
+            <div className="h-9 w-9 flex items-center justify-center rounded-full bg-brand-navy text-white text-xs font-semibold border border-white/10">
+              {initials(displayUser.name)}
+            </div>
+            <div className="text-right hidden md:block">
+              <p className="text-sm font-semibold text-ink">
+                {displayUser.name}
+              </p>
+              <p className="text-xs text-muted-ink">{displayUser.role}</p>
             </div>
           </div>
         </header>

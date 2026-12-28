@@ -22,6 +22,16 @@ export default {
         danger: "#9B2C2C",
         "danger-dark": "#7F2323",
         info: "#2F4F7F",
+        // Soft tints, borders and text shades used by badges, toasts and alerts.
+        "success-tint": "#E7F2EC",
+        "success-border": "rgba(47, 107, 79, 0.35)",
+        "warning-tint": "#FBF3E4",
+        "warning-border": "rgba(154, 107, 20, 0.35)",
+        "warning-text": "#8F620F",
+        "danger-tint": "#FBEDED",
+        "danger-border": "rgba(155, 44, 44, 0.35)",
+        "info-tint": "#E8EEF7",
+        "info-border": "rgba(47, 79, 127, 0.35)",
         // Legacy token remaps so existing pages keep rendering unchanged.
         brand: {
           primary: "#1E2A44",

@@ -112,14 +112,14 @@ export default function DraftBox({ ticketId, onDraftReady }) {
       </Button>
 
       {noRelevant && (
-        <div className="flex items-start gap-2 p-3 rounded-xl bg-amber-50 text-amber-800 text-sm border border-amber-200">
+        <div className="flex items-start gap-2 p-3 rounded-xl bg-warning-tint text-warning text-sm border border-warning-border">
           <span className="mt-0.5">⚠</span>
           <span>No relevant article found. Write a reply manually or add a help article.</span>
         </div>
       )}
 
       {error && (
-        <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 text-red-700 text-sm border border-red-100">
+        <div className="flex items-start gap-2 p-3 rounded-xl bg-danger-tint text-danger text-sm border border-danger-border">
           <span className="mt-0.5">⚠</span>
           <span>{error}</span>
           <Button
@@ -136,7 +136,7 @@ export default function DraftBox({ ticketId, onDraftReady }) {
 
       <div className="relative">
         <textarea
-          className="block w-full rounded-xl border border-slate-200 bg-white text-brand-text placeholder-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words"
+          className="block w-full rounded-xl border border-border bg-white text-brand-text placeholder-muted-ink focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words"
           rows={6}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -146,7 +146,7 @@ export default function DraftBox({ ticketId, onDraftReady }) {
       </div>
 
       {sources.length > 0 && (
-        <div className="flex items-start gap-2 text-xs text-slate-500">
+        <div className="flex items-start gap-2 text-xs text-muted-ink">
           <span className="font-medium">Sources:</span>
           {sources.map((s) => (
             <span key={s.id} className="flex items-center gap-1">

@@ -1,4 +1,6 @@
 import { Component } from "react";
+import { AlertTriangle, RefreshCw } from "lucide-react";
+import Button from "../components/Button";
 
 export default class ErrorBoundary extends Component {
   state = { hasError: null };
@@ -21,19 +23,17 @@ export default class ErrorBoundary extends Component {
           : fallback;
       }
       return (
-        <div className="flex flex-col items-center justify-center py-12 text-center">
-          <h2 className="text-xl font-bold text-brand-text mb-2">
+        <div className="flex min-h-[60vh] flex-col items-center justify-center text-center p-6 bg-brand-bg">
+          <AlertTriangle className="h-12 w-12 text-brand-brass mb-6" />
+          <h2 className="font-serif text-xl font-bold text-ink mb-2">
             Something went wrong
           </h2>
-          <p className="text-slate-500 mb-6">
+          <p className="text-muted-ink mb-6">
             An unexpected error occurred on this page.
           </p>
-          <button
-            onClick={this.resetError}
-            className="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
-          >
+          <Button variant="outline" onClick={this.resetError} startIcon={<RefreshCw size={18} />}>
             Reload
-          </button>
+          </Button>
         </div>
       );
     }

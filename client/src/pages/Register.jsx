@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Mail, Lock, User, ShieldCheck, ArrowRight } from "lucide-react";
+import { Mail, Lock, User, ShieldCheck, ArrowRight, Ticket, MessageSquare, BookOpen } from "lucide-react";
 import Button from "../components/Button";
 import Input from "../components/Input";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
+
+const FEATURES = [
+  { Icon: Ticket, label: "Create tickets", text: "Report issues in seconds and track their status." },
+  { Icon: MessageSquare, label: "Live chat", text: "Talk to your support agent in real time." },
+  { Icon: BookOpen, label: "Help center", text: "Browse self-service articles for common questions." },
+];
 
 export default function Register() {
   const navigate = useNavigate();
@@ -61,50 +67,53 @@ export default function Register() {
 
   return (
     <div className="flex h-screen">
-      {/* Left: product introduction */}
-      <div className="hidden md:flex w-1/2 bg-brand-navy flex-col items-center justify-center p-12 text-white">
-        <ShieldCheck className="w-16 h-16 mb-6 opacity-90" />
-        <h1 className="text-3xl font-bold mb-4 text-center">TicketPilot</h1>
-        <p className="text-lg text-brand-brass/90 text-center leading-relaxed max-w-md mb-8">
-          Join TicketPilot as a customer. Create tickets, track their status, and
-          chat with support agents — all from one place.
-        </p>
-        <div className="grid grid-cols-3 gap-6 text-brand-brass/90">
-          <div>
-            <p className="text-sm font-semibold">Create tickets</p>
-            <p className="text-xs opacity-70">Report issues in seconds</p>
-          </div>
-          <div>
-            <p className="text-sm font-semibold">Live chat</p>
-            <p className="text-xs opacity-70">Talk to your agent</p>
-          </div>
-          <div>
-            <p className="text-sm font-semibold">Help center</p>
-            <p className="text-xs opacity-70">Self-service articles</p>
-          </div>
+      {/* Left: product introduction — deep navy with faint pattern */}
+      <div className="hidden md:flex w-1/2 bg-brand-navy flex-col items-center justify-center p-12 text-white navy-pattern">
+        <div className="flex items-center gap-3 mb-8">
+          <ShieldCheck className="w-8 h-8 text-brand-brass" />
+          <span className="font-serif text-2xl font-bold text-white tracking-tight">TicketPilot</span>
+        </div>
+        <h2 className="font-serif text-3xl xl:text-4xl font-bold text-white leading-tight max-w-md mb-12 text-left">
+          Get help without the wait.
+        </h2>
+        <div className="space-y-6 max-w-md">
+          {FEATURES.map((feature, i) => (
+            <div key={i} className="flex items-start gap-4">
+              <div className="mt-0.5 flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-white/10">
+                <feature.Icon className="h-4 w-4 text-brand-brass" />
+              </div>
+              <div>
+                <p className="text-sm font-medium text-white">{feature.label}</p>
+                <p className="text-xs text-ivory/80">{feature.text}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Right: sign-up form */}
-      <div className="flex-1 flex items-center justify-center bg-brand-bg p-8">
-        <div className="w-full max-w-md">
-          <div className="mb-8">
+      {/* Right: sign-up form — white form card */}
+      <div className="flex-1 flex items-center justify-center bg-brand-bg p-8 md:p-12">
+        <div className="flex w-full max-w-md flex-col items-center">
+          <div className="md:hidden mb-6 flex items-center gap-2">
+            <ShieldCheck className="w-7 h-7 text-brand-brass" />
+            <span className="font-serif text-xl font-bold text-ink tracking-tight">TicketPilot</span>
+          </div>
+          <div className="w-full max-w-md rounded-2xl border border-border bg-surface shadow-soft p-8">
+            <div className="mb-8">
             <ShieldCheck className="mx-auto h-10 w-10 text-brand-brass mb-3" />
-            <h2 className="text-2xl font-bold text-brand-text text-center">
+            <h2 className="font-serif text-2xl font-bold text-ink text-center tracking-tight">
               Create account
             </h2>
-            <p className="text-center text-slate-500">
+            <p className="mt-2 text-center text-sm text-muted-ink">
               Join TicketPilot as a customer
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
-                Full name
-              </label>
+              <label className="block label-caps mb-1.5">Full name</label>
               <div className="relative">
-                <User className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                <User className="absolute left-3 top-3 h-4 w-4 text-muted-ink" />
                 <Input
                   name="name"
                   placeholder="Alex Rivera"
@@ -116,11 +125,9 @@ export default function Register() {
               {errors.name && <p className="mt-1 text-xs text-danger">{errors.name}</p>}
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
-                Email
-              </label>
+              <label className="block label-caps mb-1.5">Email</label>
               <div className="relative">
-                <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-ink" />
                 <Input
                   name="email"
                   type="email"
@@ -135,11 +142,9 @@ export default function Register() {
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
-                Password
-              </label>
+              <label className="block label-caps mb-1.5">Password</label>
               <div className="relative">
-                <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+                <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-ink" />
                 <Input
                   name="password"
                   type="password"
@@ -152,7 +157,7 @@ export default function Register() {
               {errors.password && (
                 <p className="mt-1 text-xs text-danger">{errors.password}</p>
               )}
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-muted-ink">
                 Public registration creates a customer account.
               </p>
             </div>
@@ -161,7 +166,7 @@ export default function Register() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-500">
+          <p className="mt-8 text-center text-sm text-muted-ink">
             Already have an account?{" "}
             <Link to="/login" className="text-brand-navy hover:text-brand-navy-hover font-medium">
               Sign in
@@ -169,6 +174,7 @@ export default function Register() {
           </p>
         </div>
       </div>
+    </div>
     </div>
   );
 }

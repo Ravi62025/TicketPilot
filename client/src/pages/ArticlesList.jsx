@@ -8,7 +8,7 @@ import EmptyState from "../components/EmptyState";
 import { useToast } from "../context/ToastContext";
 import { articleAPI } from "../api/articles";
 
-const PUBLISHED_BADGE = { true: "success", false: "default" };
+const PUBLISHED_BADGE = { true: "success", false: "warning" };
 
 export default function ArticlesList() {
   const navigate = useNavigate();
@@ -73,7 +73,7 @@ export default function ArticlesList() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-brand-text">Help Articles</h2>
-          <p className="text-slate-500 text-sm">
+          <p className="text-muted-ink text-sm">
             Manage published and draft help articles.
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function ArticlesList() {
       <Card className="p-4">
         <div className="flex gap-3 mb-4">
           <div className="flex-1 min-w-0">
-            <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-ink" />
             <input
               type="text"
               placeholder="Search title or content…"
@@ -103,7 +103,7 @@ export default function ArticlesList() {
         {filtered.length === 0 ? (
           <div className="py-12 text-center">
             <EmptyState
-              icon={<Trash2 className="h-12 w-12 text-slate-300" />}
+              icon={<Trash2 className="h-12 w-12 text-muted-ink" />}
               title={query ? "No matching articles" : "No articles yet"}
               description={
                 query
@@ -117,7 +117,7 @@ export default function ArticlesList() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100">
+                <tr className="border-b border-border">
                   <th className="px-6 py-3 label-caps">Title</th>
                   <th className="px-6 py-3 label-caps">Category</th>
                   <th className="px-6 py-3 label-caps">Status</th>
@@ -127,12 +127,12 @@ export default function ArticlesList() {
               </thead>
               <tbody>
                 {filtered.map((article) => (
-                  <tr key={article._id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
+                  <tr key={article._id} className="border-b border-border hover:bg-ivory transition-colors">
                     <td className="px-6 py-4">
                       <LinkToArticle article={article} />
                     </td>
                     <td className="px-6 py-4">
-                      <Badge variant={PUBLISHED_BADGE[article.isPublished] ?? "default"}>
+                      <Badge variant="default">
                         {article.category || "General"}
                       </Badge>
                     </td>
@@ -141,24 +141,27 @@ export default function ArticlesList() {
                         {article.isPublished ? "Published" : "Draft"}
                       </Badge>
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-500 text-right">
+                    <td className="px-6 py-4 text-sm text-muted-ink text-right">
                       {new Date(article.updatedAt).toLocaleDateString()}
                     </td>
-                    <td className="px-6 py-4 text-right">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => openArticleEdit(article._id)}
-                      >
-                        <Edit2 className="h-4 w-4 mr-1" /> Edit
-                      </Button>
-                      <Button
-                        variant="danger"
-                        size="sm"
-                        onClick={() => handleDelete(article._id)}
-                      >
-                        <Trash2 className="h-4 w-4 mr-1" /> Delete
-                      </Button>
+                    <td className="px-6 py-4">
+                      <div className="flex gap-2 justify-end whitespace-nowrap">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => openArticleEdit(article._id)}
+                        >
+                          <Edit2 className="h-4 w-4 mr-1" /> Edit
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-danger hover:bg-danger-tint"
+                          onClick={() => handleDelete(article._id)}
+                        >
+                          <Trash2 className="h-4 w-4 mr-1" /> Delete
+                        </Button>
+                      </div>
                     </td>
                   </tr>
                 ))}

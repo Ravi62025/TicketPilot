@@ -56,15 +56,15 @@ export default function ArticleDetail() {
       <Card className="p-6">
         <div className="flex items-start justify-between mb-4">
           <div>
-            <Sparkles className="h-4 w-4 text-indigo-500 mb-2" />
+            <Sparkles className="h-4 w-4 text-brand-brass mb-2" />
             <h2 className="text-2xl font-bold text-brand-text mb-2">
               {article.title}
             </h2>
-            <p className="text-sm text-slate-500 mb-3">
+            <p className="text-sm text-muted-ink mb-3">
               {article.summary || ""}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Badge variant={article.category ? "primary" : "default"}>
+              <Badge variant="default">
                 {article.category || "General"}
               </Badge>
               {(article.tags || []).slice(0, 5).map((tag) => (
@@ -74,7 +74,7 @@ export default function ArticleDetail() {
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-500">
+          <div className="flex items-center gap-2 text-xs text-muted-ink">
             <Clock className="h-3 w-3 mr-1" />
             <span>
               Updated {new Date(article.updatedAt).toLocaleDateString()}

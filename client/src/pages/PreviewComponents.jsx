@@ -46,7 +46,7 @@ export default function PreviewComponents() {
       {/* Header */}
       <div>
         <h2 className="text-2xl font-bold text-brand-text">Component Preview</h2>
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-muted-ink">
           Temporary preview page showcasing all reusable components.
         </p>
       </div>
@@ -103,7 +103,7 @@ export default function PreviewComponents() {
               <h4 className="font-semibold text-brand-text">{s.label}</h4>
               <Badge variant={s.variant}>{s.label}</Badge>
             </div>
-            <p className="text-sm text-slate-500">Ticket description example.</p>
+            <p className="text-sm text-muted-ink">Ticket description example.</p>
           </Card>
         ))}
       </section>
@@ -157,13 +157,13 @@ export default function PreviewComponents() {
           <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title="New Ticket">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Subject
                 </label>
                 <Input placeholder="Enter ticket subject" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Description
                 </label>
                 <Input placeholder="Describe your issue" />
@@ -204,7 +204,7 @@ export default function PreviewComponents() {
         </div>
         <div className="card-body p-12">
           <EmptyState
-            icon={<Ticket className="h-12 w-12 text-slate-300" />}
+            icon={<Ticket className="h-12 w-12 text-muted-ink" />}
             title="No tickets found"
             description="You don't have any tickets yet. Create one to get started."
             action={

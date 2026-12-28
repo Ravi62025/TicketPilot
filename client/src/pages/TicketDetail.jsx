@@ -204,7 +204,7 @@ export default function TicketDetail() {
           <h1 className="text-xl font-bold text-brand-text">
             Ticket #{ticket._id.slice(-6)}
           </h1>
-          <p className="text-slate-500 text-sm">
+          <p className="text-muted-ink text-sm">
             {ticket.subject}
           </p>
         </div>
@@ -226,7 +226,7 @@ export default function TicketDetail() {
             {!isAgent && (
               <>
                 <div className="col-span-full">
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                  <label className="block text-sm font-medium text-muted-ink mb-1">
                     Subject
                   </label>
                   <Input
@@ -236,13 +236,13 @@ export default function TicketDetail() {
                   />
                 </div>
                 <div className="col-span-full">
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                  <label className="block text-sm font-medium text-muted-ink mb-1">
                     Description
                   </label>
                   <textarea
                     name="description"
                     rows={5}
-                    className="block w-full rounded-xl border border-slate-200 bg-white text-brand-text placeholder-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3"
+                    className="block w-full rounded-xl border border-border bg-white text-brand-text placeholder-muted-ink focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3"
                     value={draft.description}
                     onChange={(e) => handleChange("description", e.target.value)}
                   />
@@ -252,7 +252,7 @@ export default function TicketDetail() {
 
             {!isCustomer && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Status
                 </label>
                 <Select
@@ -269,7 +269,7 @@ export default function TicketDetail() {
             )}
             {!isCustomer && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Priority
                 </label>
                 <Select
@@ -286,7 +286,7 @@ export default function TicketDetail() {
             )}
             {!isCustomer && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Category
                 </label>
                 <Select
@@ -305,7 +305,7 @@ export default function TicketDetail() {
             )}
             {!isCustomer && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Sentiment
                 </label>
                 <Select
@@ -322,7 +322,7 @@ export default function TicketDetail() {
             )}
             {(isAdmin || isAgent) && agents.length > 0 && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Assigned Agent
                 </label>
                 <Select
@@ -367,7 +367,7 @@ export default function TicketDetail() {
               <h3 className="text-lg font-semibold text-brand-text mb-4">
                 Description
               </h3>
-              <p className="text-slate-600 leading-relaxed whitespace-pre-wrap break-words">
+              <p className="text-muted-ink leading-relaxed whitespace-pre-wrap break-words">
                 {ticket.description}
               </p>
             </Card>
@@ -377,18 +377,18 @@ export default function TicketDetail() {
               </h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 text-slate-400 mt-0.5" />
+                  <Clock className="h-5 w-5 text-muted-ink mt-0.5" />
                   <div>
                     <p className="text-sm font-medium text-brand-text">
                       Created {new Date(ticket.createdAt).toLocaleDateString()}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted-ink">
                       Ticket opened by {ticket.customer.name}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 text-slate-400 mt-0.5" />
+                  <Clock className="h-5 w-5 text-muted-ink mt-0.5" />
                   <div>
                     <p className="text-sm font-medium text-brand-text">
                       Last updated {new Date(ticket.updatedAt).toLocaleDateString()}
@@ -408,7 +408,7 @@ export default function TicketDetail() {
                 <h3 className="text-lg font-semibold text-brand-text mb-4">
                   AI Reply Draft
                 </h3>
-                <p className="text-sm text-slate-500 mb-4">
+                <p className="text-sm text-muted-ink mb-4">
                   Generate a reply draft from relevant help articles.
                 </p>
                 <DraftBox ticketId={ticket._id} onDraftReady={handleSendDraft} />
@@ -428,33 +428,33 @@ export default function TicketDetail() {
                   </Badge>
                 </div>
                 <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-slate-500">Category</span>
+                  <span className="text-xs font-medium text-muted-ink">Category</span>
                   <Badge variant="default">{ticket.category}</Badge>
                 </div>
                 <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-slate-500">Priority</span>
+                  <span className="text-xs font-medium text-muted-ink">Priority</span>
                   <Badge variant={PRIORITY_BADGE[ticket.priority]}>
                     {ticket.priority}
                   </Badge>
                 </div>
                 <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-slate-500">Sentiment</span>
+                  <span className="text-xs font-medium text-muted-ink">Sentiment</span>
                   <Badge variant={SENTIMENT_BADGE[ticket.sentiment]}>
                     {ticket.sentiment}
                   </Badge>
                 </div>
                 {ticket.aiStatus === "done" && (
-                  <div className="flex items-center gap-1 text-xs text-indigo-600 mt-1">
+                  <div className="flex items-center gap-1 text-xs text-muted-ink mt-1">
                     <Sparkles className="h-3 w-3" /> AI suggested
                   </div>
                 )}
                 {canEditLabels && (
                   <>
-                    <div className="pt-2 border-t border-slate-100">
+                    <div className="pt-2 border-t border-border">
                       <button
                         type="button"
                         onClick={() => setCorrectingLabels(!correctingLabels)}
-                        className="text-xs text-indigo-600 hover:text-indigo-800 underline underline-offset-4 font-medium py-1 px-2 rounded hover:bg-indigo-50 transition-colors"
+                        className="text-xs font-medium text-brand-navy hover:text-brand-navy-hover underline underline-offset-4 py-1 px-2 rounded hover:bg-brand-navy/10 transition-colors"
                       >
                         {correctingLabels ? "Cancel" : "Correct labels"}
                       </button>
@@ -462,7 +462,7 @@ export default function TicketDetail() {
                     {correctingLabels && (
                       <div className="mt-3 space-y-2">
                         <div>
-                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                          <label className="block text-xs font-medium text-muted-ink mb-1">
                             Category
                           </label>
                           <Select
@@ -480,7 +480,7 @@ export default function TicketDetail() {
                           </Select>
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                          <label className="block text-xs font-medium text-muted-ink mb-1">
                             Priority
                           </label>
                           <Select
@@ -496,7 +496,7 @@ export default function TicketDetail() {
                           </Select>
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                          <label className="block text-xs font-medium text-muted-ink mb-1">
                             Sentiment
                           </label>
                           <Select
@@ -514,7 +514,7 @@ export default function TicketDetail() {
                         <button
                           type="button"
                           onClick={handleSaveLabels}
-                          className="w-full py-2 px-3 text-xs font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition-colors"
+                          className="w-full py-2 px-3 text-xs font-medium text-white bg-brand-navy rounded-xl hover:bg-brand-navy-hover transition-colors"
                         >
                           Save labels
                         </button>
@@ -522,29 +522,29 @@ export default function TicketDetail() {
                     )}
                   </>
                 )}
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-border">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center">
-                      <User className="h-4 w-4 text-indigo-600" />
+                    <div className="h-8 w-8 rounded-full bg-brand-navy/15 flex items-center justify-center">
+                      <User className="h-4 w-4 text-brand-navy" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-brand-text">
+                      <p className="text-sm font-semibold text-ink">
                         {ticket.customer.name}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-ink">
                         {ticket.customer.email}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center">
-                      <ShieldCheck className="h-4 w-4 text-slate-500" />
+                    <div className="h-8 w-8 rounded-full bg-surface flex items-center justify-center border border-border">
+                      <ShieldCheck className="h-4 w-4 text-muted-ink" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-brand-text">
+                      <p className="text-sm font-semibold text-ink">
                         {ticket.assignedAgent?.name || "Unassigned"}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-ink">
                         {ticket.assignedAgent?.role || "No agent assigned"}
                       </p>
                     </div>

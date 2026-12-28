@@ -12,13 +12,13 @@ import { articleAPI } from "../api/articles";
 
 const CATEGORY_BADGE = {
   General: "default",
-  Billing: "primary",
-  Technical: "warning",
-  Feature: "success",
-  Bug: "danger",
-  "Getting Started": "primary",
+  Billing: "default",
+  Technical: "default",
+  Feature: "default",
+  Bug: "default",
+  "Getting Started": "default",
   Account: "default",
-  Security: "warning",
+  Security: "default",
 };
 
 export default function HelpCenter() {
@@ -111,7 +111,7 @@ export default function HelpCenter() {
     <div className="space-y-8">
       <div>
         <h2 className="text-2xl font-bold text-brand-text">Help Center</h2>
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-muted-ink">
           Search our help articles. Results are ranked by semantic relevance.
         </p>
       </div>
@@ -120,7 +120,7 @@ export default function HelpCenter() {
       <Card className="p-6">
         <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-3 items-end">
           <div className="flex-1 min-w-0">
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block label-caps mb-1.5">
               Search articles
             </label>
             <Input
@@ -131,7 +131,7 @@ export default function HelpCenter() {
             />
           </div>
           <div className="md:w-64">
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block label-caps mb-1.5">
               Category
             </label>
             <Select
@@ -155,7 +155,7 @@ export default function HelpCenter() {
             </Button>
           )}
           {fallback && (
-            <span className="text-xs text-amber-600 bg-amber-50 px-2 py-1 rounded border border-amber-100">
+            <span className="text-xs text-warning-text bg-warning-tint px-2 py-1 rounded border border-warning-border">
               Vector search unavailable — keyword results shown
             </span>
           )}
@@ -166,7 +166,7 @@ export default function HelpCenter() {
       {!loading && error && (
         <div className="flex items-center justify-center py-12 text-center">
           <EmptyState
-            icon={<AlertTriangle className="h-10 w-10 text-red-400" />}
+            icon={<AlertTriangle className="h-10 w-10 text-danger" />}
             title="Something went wrong"
             description={error}
             action={
@@ -182,7 +182,7 @@ export default function HelpCenter() {
       {!loading && !error && results.length === 0 && !query && (
         <div className="py-20 text-center">
           <EmptyState
-            icon={<BookOpen className="h-12 w-12 text-slate-300" />}
+            icon={<BookOpen className="h-12 w-12 text-muted-ink" />}
             title="No articles yet"
             description="There are no published help articles. Check back soon."
           />
@@ -191,7 +191,7 @@ export default function HelpCenter() {
       {!loading && !error && results.length === 0 && query && (
         <div className="py-20 text-center">
           <EmptyState
-            icon={<BookOpen className="h-12 w-12 text-slate-300" />}
+            icon={<BookOpen className="h-12 w-12 text-muted-ink" />}
             title="No articles found"
             description="Try different keywords or browse all categories."
             action={
@@ -205,12 +205,12 @@ export default function HelpCenter() {
       {!loading && !error && filtered.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((article) => (
-            <Card key={article._id} className="p-6 hover:border-indigo-200 transition-colors cursor-pointer" onClick={() => openArticle(article._id)}>
+            <Card key={article._id} className="p-6 hover:border-brand-navy/20 transition-colors cursor-pointer" onClick={() => openArticle(article._id)}>
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <Sparkles className="h-4 w-4 text-indigo-500 mb-1" />
+                  <Sparkles className="h-4 w-4 text-brand-brass mb-1" />
                   {article.score !== undefined && article.score > 0 && (
-                    <span className="text-xs text-slate-400 ml-1">relevant</span>
+                    <span className="text-xs text-muted-ink ml-1">relevant</span>
                   )}
                 </div>
                 <Badge variant={CATEGORY_BADGE[article.category] || "default"}>
@@ -220,7 +220,7 @@ export default function HelpCenter() {
               <h3 className="text-lg font-bold text-brand-text mb-2 line-clamp-2">
                 {article.title}
               </h3>
-              <p className="text-sm text-slate-600 mb-4 line-clamp-3">
+              <p className="text-sm text-muted-ink mb-4 line-clamp-3">
                 {article.summary || article.content?.slice(0, 200) || ""}
               </p>
               <div className="mt-auto flex flex-wrap gap-2">
@@ -230,7 +230,7 @@ export default function HelpCenter() {
                   </Badge>
                 ))}
               </div>
-              <div className="mt-4 flex items-center text-xs text-slate-500">
+              <div className="mt-4 flex items-center text-xs text-muted-ink">
                 <Clock className="h-3 w-3 mr-1" />
                 <span>Updated {new Date(article.updatedAt).toLocaleDateString()}</span>
               </div>

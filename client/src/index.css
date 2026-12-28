@@ -70,6 +70,17 @@
     scrollbar-width: thin;
     scrollbar-color: #B8B2A6 transparent;
   }
+
+  /* Faint CSS-only diagonal-line pattern for navy panels */
+  .navy-pattern {
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 16px,
+      rgba(255, 255, 255, 0.025) 16px,
+      rgba(255, 255, 255, 0.025) 20px
+    );
+  }
 }
 
 @layer components {
@@ -114,6 +125,19 @@
   .card-body { @apply p-6; }
   .card-header { @apply p-6 border-b; border-color: var(--color-border); }
   .card-footer { @apply p-6 border-t bg-ivory; border-color: var(--color-border); }
+
+  /* Stat card — thin brass accent line on the label */
+  .stat-card {
+    border-top: 3px solid var(--color-brand-brass);
+  }
+
+  /* Statistic number — lining (tabular) figures for consistent width */
+  .stat-number {
+    font-family: "Playfair Display", Georgia, serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    font-weight: 600;
+  }
 
   /* --- Badge --- */
   .badge {

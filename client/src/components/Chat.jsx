@@ -288,13 +288,13 @@ export default function Chat({ ticketId, className = "", draft = null }) {
         className="h-[480px] overflow-y-auto p-4 space-y-3 bg-brand-bg flex-shrink-0"
       >
         {isLoading && (
-          <div className="flex flex-col items-center justify-center h-full text-slate-400 text-sm">
+          <div className="flex flex-col items-center justify-center h-full text-muted-ink text-sm">
             <Clock className="h-6 w-6 mb-2" />
             Loading conversation…
           </div>
         )}
         {!isLoading && messages.length === 0 && (
-          <div className="flex flex-col items-center justify-center h-full text-slate-400 text-sm">
+          <div className="flex flex-col items-center justify-center h-full text-muted-ink text-sm">
             <MessageCircle className="h-6 w-6 mb-2" />
             No messages yet. Start the conversation.
           </div>
@@ -305,7 +305,7 @@ export default function Chat({ ticketId, className = "", draft = null }) {
               if (group.type === "date") {
                 return (
                   <div key={`date-${i}`} className="flex justify-center mb-1">
-                    <span className="text-xs text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
+                    <span className="text-xs text-muted-ink bg-slate-100 px-3 py-1 rounded-full">
                       {group.label}
                     </span>
                   </div>
@@ -323,20 +323,20 @@ export default function Chat({ ticketId, className = "", draft = null }) {
           </>
         )}
         {typingList.length > 0 && (
-          <div className="flex items-center gap-2 text-slate-500 text-xs italic">
+          <div className="flex items-center gap-2 text-muted-ink text-xs italic">
             <UserIcon className="h-3 w-3" />
             {typingList.join(", ")} {typingList.length === 1 ? "is typing" : "are typing"}
           </div>
         )}
         {error && (
-          <div className="p-3 rounded-xl bg-red-50 text-red-700 text-sm border border-red-100">
+          <div className="p-3 rounded-xl bg-danger-tint text-danger text-sm border border-danger-border">
             {error}
           </div>
         )}
       </div>
 
       {/* Composer */}
-      <div className="px-4 py-3 border-t border-slate-200 bg-white">
+      <div className="px-4 py-3 border-t border-border bg-white">
         <form onSubmit={handleSend} className="flex items-end gap-2">
           <textarea
             ref={composerRef}
@@ -350,7 +350,7 @@ export default function Chat({ ticketId, className = "", draft = null }) {
             onBlur={handleStopTyping}
             onKeyDown={handleKeyDown}
             disabled={!user}
-            className="block w-full rounded-xl border border-slate-200 bg-white text-brand-text placeholder-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-rows resize-none overflow-y-auto composer-scrollbar"
+            className="block w-full rounded-xl border border-border bg-white text-brand-text placeholder-muted-ink focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-rows resize-none overflow-y-auto composer-scrollbar"
             style={{ height: "130px" }}
           />
           <Button variant="primary" type="submit" className="h-12 w-12 rounded-xl p-0" disabled={!input.trim() || !user}>

@@ -244,7 +244,7 @@ export default function Tickets() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-brand-text">My Tickets</h2>
-            <p className="text-slate-500 text-sm">
+            <p className="text-muted-ink text-sm">
               Track the status of your support tickets
             </p>
           </div>
@@ -255,8 +255,8 @@ export default function Tickets() {
 
         <Card className="p-4">
           <div className="flex items-center gap-2 mb-2">
-            <Search className="h-4 w-4 text-slate-400" />
-            <span className="text-sm font-medium text-slate-600">Search</span>
+            <Search className="h-4 w-4 text-muted-ink" />
+            <span className="text-sm font-medium text-muted-ink">Search</span>
           </div>
           <Input
             placeholder="Search subject or description…"
@@ -269,7 +269,7 @@ export default function Tickets() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100">
+                <tr className="border-b border-border">
                   <th className="px-6 py-3 label-caps">Subject</th>
                   <th className="px-6 py-3 label-caps">Status</th>
                   <th className="px-6 py-3 label-caps">Priority</th>
@@ -291,7 +291,7 @@ export default function Tickets() {
                   <tr>
                     <td colSpan={5} className="px-6 py-10 text-center">
                       <EmptyState
-                        icon={<Ticket className="h-10 w-10 text-slate-300" />}
+                        icon={<Ticket className="h-10 w-10 text-muted-ink" />}
                         title="No tickets found"
                         description="You don't have any tickets yet. Create one to get started."
                       />
@@ -299,7 +299,7 @@ export default function Tickets() {
                   </tr>
                 ) : (
                   tickets.map((t) => (
-                    <tr key={t._id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
+                    <tr key={t._id} className="border-b border-border hover:bg-ivory transition-colors">
                       <td className="px-6 py-4">
                         <Link to={`/tickets/${t._id}`} className="font-medium text-brand-text hover:underline">
                           {t.subject}
@@ -315,7 +315,7 @@ export default function Tickets() {
                           {t.priority}
                         </Badge>
                       </td>
-                      <td className="px-6 py-4 text-sm text-slate-500 text-right">
+                      <td className="px-6 py-4 text-sm text-muted-ink text-right">
                         {new Date(t.updatedAt).toLocaleDateString()}
                       </td>
                       <td className="px-6 py-4 text-right">
@@ -340,7 +340,7 @@ export default function Tickets() {
 
         {pagination.pages > 1 && (
           <div className="flex items-center justify-between">
-            <div className="text-sm text-slate-500">
+            <div className="text-sm text-muted-ink">
               Showing {showingFrom} to {showingTo} of {pagination.total} tickets
             </div>
             <div className="flex items-center gap-2">
@@ -373,7 +373,7 @@ export default function Tickets() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-brand-text">Tickets</h2>
-          <p className="text-slate-500 text-sm">
+          <p className="text-muted-ink text-sm">
             Manage customer support tickets
           </p>
         </div>
@@ -383,8 +383,8 @@ export default function Tickets() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-end">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Search className="h-4 w-4 text-slate-400" />
-              <span className="text-sm font-medium text-slate-600">Search</span>
+              <Search className="h-4 w-4 text-muted-ink" />
+              <span className="text-sm font-medium text-muted-ink">Search</span>
             </div>
             <Input
               placeholder="Search subject or description…"
@@ -394,8 +394,8 @@ export default function Tickets() {
           </div>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Filter className="h-4 w-4 text-slate-400" />
-              <span className="text-sm font-medium text-slate-600">Status</span>
+              <Filter className="h-4 w-4 text-muted-ink" />
+              <span className="text-sm font-medium text-muted-ink">Status</span>
             </div>
             <Select value={filters.status} onChange={(e) => handleFilterChange("status", e.target.value)}>
               {STATUS_OPTIONS.map((o) => (
@@ -407,8 +407,8 @@ export default function Tickets() {
           </div>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Tag className="h-4 w-4 text-slate-400" />
-              <span className="text-sm font-medium text-slate-600">Priority</span>
+              <Tag className="h-4 w-4 text-muted-ink" />
+              <span className="text-sm font-medium text-muted-ink">Priority</span>
             </div>
             <Select value={filters.priority} onChange={(e) => handleFilterChange("priority", e.target.value)}>
               {PRIORITY_OPTIONS.map((o) => (
@@ -420,8 +420,8 @@ export default function Tickets() {
           </div>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Users className="h-4 w-4 text-slate-400" />
-              <span className="text-sm font-medium text-slate-600">Assigned</span>
+              <Users className="h-4 w-4 text-muted-ink" />
+              <span className="text-sm font-medium text-muted-ink">Assigned</span>
             </div>
             <Select value={filters.assignedAgent} onChange={(e) => handleFilterChange("assignedAgent", e.target.value)}>
               {ASSIGNED_OPTIONS.map((o) => (
@@ -433,8 +433,8 @@ export default function Tickets() {
           </div>
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Clock className="h-4 w-4 text-slate-400" />
-              <span className="text-sm font-medium text-slate-600">Sort</span>
+              <Clock className="h-4 w-4 text-muted-ink" />
+              <span className="text-sm font-medium text-muted-ink">Sort</span>
             </div>
             <Select value={filters.sort} onChange={handleSortChange}>
               {SORT_OPTIONS.map((o) => (
@@ -451,7 +451,7 @@ export default function Tickets() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-100">
+              <tr className="border-b border-border">
                 <th className="px-6 py-3 label-caps">Subject</th>
                 <th className="px-6 py-3 label-caps">Customer</th>
                 <th className="px-6 py-3 label-caps">Agent</th>
@@ -476,7 +476,7 @@ export default function Tickets() {
                 <tr>
                   <td colSpan={8} className="px-6 py-10 text-center">
                     <EmptyState
-                      icon={<Ticket className="h-10 w-10 text-slate-300" />}
+                      icon={<Ticket className="h-10 w-10 text-muted-ink" />}
                       title="No tickets found"
                       description="No tickets match your current filters."
                     />
@@ -484,7 +484,7 @@ export default function Tickets() {
                 </tr>
               ) : (
                 tickets.map((t) => (
-                  <tr key={t._id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
+                  <tr key={t._id} className="border-b border-border hover:bg-ivory transition-colors">
                     <td className="px-6 py-4">
                       <Link to={`/tickets/${t._id}`} className="font-medium text-brand-text hover:underline">
                         {subjectMatchesSearch(t.subject, filters.search)
@@ -494,15 +494,15 @@ export default function Tickets() {
                       {filters.search &&
                         !subjectMatchesSearch(t.subject, filters.search) &&
                         t.description && (
-                          <div className="text-xs text-slate-500 mt-1">
+                          <div className="text-xs text-muted-ink mt-1">
                             {t.description ? highlightMatch(t.description, filters.search) : null}
                           </div>
                         )}
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-600">
+                    <td className="px-6 py-4 text-sm text-muted-ink">
                       {t.customer?.name || "Unknown"}
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-600">
+                    <td className="px-6 py-4 text-sm text-muted-ink">
                       {t.assignedAgent?.name || "Unassigned"}
                     </td>
                     <td className="px-6 py-4">
@@ -515,10 +515,10 @@ export default function Tickets() {
                         {t.priority}
                       </Badge>
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-600 capitalize">
+                    <td className="px-6 py-4 text-sm text-muted-ink capitalize">
                       {t.category}
                     </td>
-                    <td className="px-6 py-4 text-sm text-slate-500 text-right">
+                    <td className="px-6 py-4 text-sm text-muted-ink text-right">
                       {new Date(t.updatedAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right">
@@ -543,7 +543,7 @@ export default function Tickets() {
 
       {pagination.pages > 1 && (
         <div className="flex items-center justify-between">
-          <div className="text-sm text-slate-500">
+          <div className="text-sm text-muted-ink">
             Showing {showingFrom} to {showingTo} of {pagination.total} tickets
           </div>
           <div className="flex items-center gap-2">
