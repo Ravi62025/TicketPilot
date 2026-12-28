@@ -118,11 +118,11 @@ export default function ArticlesList() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-100">
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Title</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Category</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Updated</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Action</th>
+                  <th className="px-6 py-3 label-caps">Title</th>
+                  <th className="px-6 py-3 label-caps">Category</th>
+                  <th className="px-6 py-3 label-caps">Status</th>
+                  <th className="px-6 py-3 label-caps text-right">Updated</th>
+                  <th className="px-6 py-3 label-caps text-right">Action</th>
                 </tr>
               </thead>
               <tbody>

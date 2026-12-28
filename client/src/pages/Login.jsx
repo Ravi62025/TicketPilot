@@ -54,14 +54,14 @@ export default function Login() {
   return (
     <div className="flex h-screen">
       {/* Left: product introduction */}
-      <div className="hidden md:flex w-1/2 bg-indigo-600 flex-col items-center justify-center p-12 text-white">
+      <div className="hidden md:flex w-1/2 bg-brand-navy flex-col items-center justify-center p-12 text-white">
         <ShieldCheck className="w-16 h-16 mb-6 opacity-90" />
         <h1 className="text-3xl font-bold mb-4 text-center">TicketPilot</h1>
-        <p className="text-lg text-indigo-100 text-center leading-relaxed max-w-md mb-8">
+        <p className="text-lg text-brand-brass/90 text-center leading-relaxed max-w-md mb-8">
           AI-powered customer support desk. Create tickets, chat with agents, and
           review AI reply drafts — all in one modern workspace.
         </p>
-        <div className="grid grid-cols-3 gap-6 text-indigo-100">
+        <div className="grid grid-cols-3 gap-6 text-brand-brass/90">
           <div>
             <p className="text-sm font-semibold">Tickets</p>
             <p className="text-xs opacity-70">Track every issue</p>
@@ -81,7 +81,7 @@ export default function Login() {
       <div className="flex-1 flex items-center justify-center bg-brand-bg p-8">
         <div className="w-full max-w-md">
           <div className="mb-8">
-            <ShieldCheck className="mx-auto h-10 w-10 text-indigo-600 mb-3" />
+            <ShieldCheck className="mx-auto h-10 w-10 text-brand-brass mb-3" />
             <h2 className="text-2xl font-bold text-brand-text text-center">Sign in</h2>
             <p className="text-center text-slate-500">
               Welcome back to TicketPilot
@@ -134,7 +134,7 @@ export default function Login() {
 
           <p className="mt-6 text-center text-sm text-slate-500">
             Don't have an account?{" "}
-            <Link to="/register" className="text-indigo-600 hover:text-indigo-700 font-medium">
+            <Link to="/register" className="text-brand-navy hover:text-brand-navy-hover font-medium">
               Register as a customer
             </Link>
           </p>

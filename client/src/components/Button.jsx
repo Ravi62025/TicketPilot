@@ -7,13 +7,14 @@ const sizes = {
 };
 
 const variants = {
-  primary: "bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500 active:scale-95",
+  primary:
+    "bg-brand-navy text-white hover:bg-brand-navy-hover focus-visible:ring-brand-brass active:scale-95",
   secondary:
-    "bg-white text-brand-text border border-slate-200 hover:bg-slate-50 focus:ring-indigo-500 active:scale-95",
+    "bg-white text-ink border border-border hover:bg-ivory focus-visible:ring-brand-brass active:scale-95",
   outline:
-    "border border-slate-300 text-brand-text hover:bg-slate-50 focus:ring-indigo-500 active:scale-95",
-  ghost: "text-slate-600 hover:bg-slate-100 focus:ring-indigo-500 active:scale-95",
-  danger: "bg-danger text-white hover:bg-red-600 focus:ring-red-500 active:scale-95",
+    "border border-border text-ink hover:bg-ivory focus-visible:ring-brand-brass active:scale-95",
+  ghost: "text-muted-ink hover:bg-ivory focus-visible:ring-brand-brass active:scale-95",
+  danger: "bg-danger text-white hover:bg-danger-dark focus-visible:ring-brand-brass active:scale-95",
 };
 
 const Button = forwardRef(

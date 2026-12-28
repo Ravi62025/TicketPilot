@@ -56,6 +56,28 @@ const STATUS_BADGE = {
   closed: "default",
 };
 
+// Coloured dot for stat-card status indicator (replaces duplicate badge).
+const STATUS_DOT_COLOR = {
+  open: "#1E2A44",
+  in_progress: "#B08D57",
+  resolved: "#2F6B4F",
+  closed: "#6E6A62",
+};
+
+const statusDotColor = (variant) => {
+  switch (variant) {
+    case "primary":
+      return STATUS_DOT_COLOR.open;
+    case "warning":
+      return STATUS_DOT_COLOR.in_progress;
+    case "success":
+      return STATUS_DOT_COLOR.resolved;
+    case "default":
+    default:
+      return STATUS_DOT_COLOR.closed;
+  }
+};
+
 export default function Dashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -138,7 +160,7 @@ export default function Dashboard() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+            <span className="label-caps">
               Range
             </span>
             <div className="flex bg-slate-100 rounded-xl border border-slate-200">
@@ -192,40 +214,40 @@ export default function Dashboard() {
           <>
             {/* Stat cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+              <Card className="p-6 self-start">
+                <p className="text-sm font-medium label-caps">
                   Total tickets
                 </p>
                 <div className="mt-1 text-3xl font-bold text-brand-text">
                   {analytics.totals.all ?? 0}
                 </div>
               </Card>
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+              <Card className="p-6 self-start">
+                <p className="text-sm font-medium label-caps">
                   Open
                 </p>
                 <div className="mt-1 text-3xl font-bold text-indigo-600">
                   {analytics.totals.open ?? 0}
                 </div>
               </Card>
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+              <Card className="p-6 self-start">
+                <p className="text-sm font-medium label-caps">
                   In progress
                 </p>
                 <div className="mt-1 text-3xl font-bold text-amber-500">
                   {analytics.totals.in_progress ?? 0}
                 </div>
               </Card>
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+              <Card className="p-6 self-start">
+                <p className="text-sm font-medium label-caps">
                   Resolved
                 </p>
                 <div className="mt-1 text-3xl font-bold text-green-500">
                   {analytics.totals.resolved ?? 0}
                 </div>
               </Card>
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+              <Card className="p-6 self-start">
+                <p className="text-sm font-medium label-caps">
                   Avg resolution time
                 </p>
                 <div className="mt-1 text-3xl font-bold text-brand-text">
@@ -381,10 +403,10 @@ export default function Dashboard() {
         {!loading && !error && summary && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Unassigned open tickets */}
-            <Card className="p-6">
+            <Card className="p-6 self-start">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+                  <p className="text-sm font-medium label-caps">
                     Unassigned open tickets
                   </p>
                   <Button
@@ -403,8 +425,8 @@ export default function Dashboard() {
             </Card>
 
             {/* My tickets by status */}
-            <Card className="p-6">
-              <p className="text-sm font-medium text-slate-500 uppercase tracking-wider mb-4">
+            <Card className="p-6 self-start">
+              <p className="text-sm font-medium label-caps mb-4">
                 My tickets
               </p>
               <div className="space-y-3">
@@ -426,10 +448,10 @@ export default function Dashboard() {
             </Card>
 
             {/* Urgent open tickets */}
-            <Card className="p-6">
+            <Card className="p-6 self-start">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+                  <p className="text-sm font-medium label-caps">
                     Urgent open tickets
                   </p>
                   <Button
@@ -481,17 +503,15 @@ export default function Dashboard() {
             <Card key={s.key} className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
+                  <p className="text-sm font-medium label-caps">
                     {s.label}
                   </p>
                   <div className="mt-1 text-3xl font-bold text-brand-text">
                     {summary.counts[s.key] ?? 0}
                   </div>
                 </div>
-                <div className="h-12 w-12 rounded-full bg-slate-50 flex items-center justify-center">
-                  <Badge variant={s.variant} className="text-xs">
-                    {s.label}
-                  </Badge>
+                <div className="h-8 w-8 rounded-full bg-slate-50 flex items-center justify-center">
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: statusDotColor(s.variant) }} />
                 </div>
               </div>
             </Card>
@@ -501,7 +521,7 @@ export default function Dashboard() {
 
       {!loading && !error && summary && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="flex flex-col justify-between p-6 rounded-2xl border border-slate-200 bg-white">
+          <div className="flex flex-col self-start p-6 rounded-2xl border border-slate-200 bg-white">
             <div>
               <h3 className="text-lg font-semibold text-brand-text mb-2">
                 Need help?
@@ -510,7 +530,7 @@ export default function Dashboard() {
                 Create a new support ticket and track its progress.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="mt-4 grid grid-cols-2 gap-3">
               <Button
                 variant="primary"
                 onClick={() => navigate("/tickets/new")}

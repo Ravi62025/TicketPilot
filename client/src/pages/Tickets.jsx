@@ -270,11 +270,11 @@ export default function Tickets() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-100">
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Subject</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Priority</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Updated</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Action</th>
+                  <th className="px-6 py-3 label-caps">Subject</th>
+                  <th className="px-6 py-3 label-caps">Status</th>
+                  <th className="px-6 py-3 label-caps">Priority</th>
+                  <th className="px-6 py-3 label-caps text-right">Updated</th>
+                  <th className="px-6 py-3 label-caps text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -319,9 +319,16 @@ export default function Tickets() {
                         {new Date(t.updatedAt).toLocaleDateString()}
                       </td>
                       <td className="px-6 py-4 text-right">
-                        <Button variant="ghost" size="sm" onClick={() => navigate(`/tickets/${t._id}`)}>
+                        <a
+                          href={`/tickets/${t._id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigate(`/tickets/${t._id}`);
+                          }}
+                          className="text-brand-navy font-medium hover:underline transition-colors duration-150"
+                        >
                           View
-                        </Button>
+                        </a>
                       </td>
                     </tr>
                   ))
@@ -373,7 +380,7 @@ export default function Tickets() {
       </div>
 
       <Card className="p-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-end">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <Search className="h-4 w-4 text-slate-400" />
@@ -445,14 +452,14 @@ export default function Tickets() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-100">
-                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Subject</th>
-                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Customer</th>
-                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Agent</th>
-                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Priority</th>
-                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Category</th>
-                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Updated</th>
-                <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Action</th>
+                <th className="px-6 py-3 label-caps">Subject</th>
+                <th className="px-6 py-3 label-caps">Customer</th>
+                <th className="px-6 py-3 label-caps">Agent</th>
+                <th className="px-6 py-3 label-caps">Status</th>
+                <th className="px-6 py-3 label-caps">Priority</th>
+                <th className="px-6 py-3 label-caps">Category</th>
+                <th className="px-6 py-3 label-caps text-right">Updated</th>
+                <th className="px-6 py-3 label-caps text-right">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -515,9 +522,16 @@ export default function Tickets() {
                       {new Date(t.updatedAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <Button variant="ghost" size="sm" onClick={() => navigate(`/tickets/${t._id}`)}>
+                      <a
+                        href={`/tickets/${t._id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(`/tickets/${t._id}`);
+                        }}
+                        className="text-brand-navy font-medium hover:underline transition-colors duration-150"
+                      >
                         View
-                      </Button>
+                      </a>
                     </td>
                   </tr>
                 ))

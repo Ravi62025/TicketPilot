@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import ErrorBoundary from "../components/ErrorBoundary";
+import Button from "../components/Button";
 
 const adminNavItems = [
   { name: "Dashboard", icon: LayoutDashboard, to: "/" },
@@ -133,13 +134,14 @@ export default function Layout() {
               <p className="text-xs text-slate-500 truncate">{displayUser.role}</p>
             </div>
           </div>
-          <button
-            type="button"
-            className="mt-3 w-full btn-secondary btn-sm"
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={handleSignOut}
+            className="w-full"
           >
             <LogOut className="h-4 w-4 mr-2" /> Sign out
-          </button>
+          </Button>
         </div>
       </aside>
 

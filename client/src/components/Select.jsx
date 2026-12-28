@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import { ChevronDown } from "lucide-react";
 
 const sizes = {
   sm: "px-3 py-2 text-sm",
@@ -8,13 +9,18 @@ const sizes = {
 
 const Select = forwardRef(({ className = "", size = "md", children, ...props }, ref) => {
   return (
-    <select
-      ref={ref}
-      className={`input ${sizes[size]} ${className} appearance-none cursor-pointer`}
-      {...props}
-    >
-      {children}
-    </select>
+    <div className="relative w-full">
+      <select
+        ref={ref}
+        className={`input ${sizes[size]} ${className} appearance-none cursor-pointer pr-10`}
+        {...props}
+      >
+        {children}
+      </select>
+      <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+        <ChevronDown className="h-4 w-4 text-slate-400" />
+      </div>
+    </div>
   );
 });
 

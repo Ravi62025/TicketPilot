@@ -16,24 +16,24 @@ export default function MessageBubble({ message, me, showSender }) {
     >
       {!isOwn && showSender && (
         <div className="flex items-center gap-2 mb-1">
-          <div className="h-6 w-6 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-xs font-medium">
+          <div className="h-6 w-6 rounded-full bg-brand-brass/15 flex items-center justify-center text-brand-navy text-xs font-medium">
             {senderName.charAt(0).toUpperCase()}
           </div>
-          <span className="text-xs text-slate-500">{senderName}</span>
+          <span className="text-xs text-muted-ink">{senderName}</span>
         </div>
       )}
       <div
         className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm break-words whitespace-pre-wrap ${
           isOwn
-            ? "bg-indigo-600 text-white rounded-tr-md"
-            : "bg-white text-brand-text border border-slate-200 rounded-tl-md"
+            ? "bg-brand-navy text-white rounded-tr-md"
+            : "bg-surface text-ink border border-border rounded-tl-md"
         }`}
       >
         {message.body}
       </div>
       <div className="flex items-center gap-1 mt-0.5">
-        <span className="text-[10px] text-slate-400">{time}</span>
-        {isOwn && <Check className="h-3.5 w-3.5 text-slate-400" />}
+        <span className="text-[10px] text-muted-ink">{time}</span>
+        {isOwn && <Check className="h-3.5 w-3.5 text-muted-ink" />}
       </div>
     </div>
   );

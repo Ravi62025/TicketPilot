@@ -449,12 +449,12 @@ export default function Users() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-100">
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Name</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Email</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Role</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Created</th>
-                  <th className="px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+                  <th className="px-6 py-3 label-caps">Name</th>
+                  <th className="px-6 py-3 label-caps">Email</th>
+                  <th className="px-6 py-3 label-caps">Role</th>
+                  <th className="px-6 py-3 label-caps">Status</th>
+                  <th className="px-6 py-3 label-caps text-right">Created</th>
+                  <th className="px-6 py-3 label-caps text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>

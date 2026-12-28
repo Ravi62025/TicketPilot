@@ -418,7 +418,7 @@ export default function TicketDetail() {
 
           <div className="lg:col-span-1 space-y-6">
             <Card className="p-6">
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">
+              <h3 className="label-caps mb-4">
                 Ticket Info
               </h3>
               <div className="space-y-4">

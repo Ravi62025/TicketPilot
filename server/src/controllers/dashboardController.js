@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const Ticket = require("../models/Ticket");
 
 /**
@@ -16,7 +17,7 @@ exports.getDashboardSummary = async (req, res) => {
           assignedAgent: null,
         }),
         Ticket.aggregate([
-          { $match: { assignedAgent: req.user.id } },
+          { $match: { assignedAgent: new mongoose.Types.ObjectId(req.user.id) } },
           { $group: { _id: "$status", count: { $sum: 1 } } },
         ]),
         Ticket.countDocuments({ status: "open", priority: "urgent" }),
@@ -51,7 +52,7 @@ exports.getDashboardSummary = async (req, res) => {
     // Customer: own counts by status and 5 most recent tickets.
     const [countsResult, recentTickets] = await Promise.all([
       Ticket.aggregate([
-        { $match: { customer: req.user.id } },
+        { $match: { customer: new mongoose.Types.ObjectId(req.user.id) } },
         { $group: { _id: "$status", count: { $sum: 1 } } },
       ]),
       Ticket.find({ customer: req.user.id })
