@@ -174,10 +174,10 @@ export default function ArticleEditor() {
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-brand-text">
+          <h2 className="text-xl font-bold text-brand-navy">
             {isEdit ? "Edit Article" : "Create Article"}
           </h2>
-          <p className="text-slate-500 text-sm">
+          <p className="text-muted-ink text-sm">
             {isEdit ? "Update the help article content." : "Write a new help article."}
           </p>
         </div>
@@ -196,7 +196,7 @@ export default function ArticleEditor() {
       <Card className="p-6">
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block label-caps mb-1.5">
               Title
             </label>
             <Input
@@ -210,7 +210,7 @@ export default function ArticleEditor() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block label-caps mb-1.5">
               Category
             </label>
             <Select
@@ -226,7 +226,7 @@ export default function ArticleEditor() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block label-caps mb-1.5">
               Summary
             </label>
             <Input
@@ -235,19 +235,19 @@ export default function ArticleEditor() {
               value={formData.summary}
               onChange={(e) => handleChange("summary", e.target.value)}
             />
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-muted-ink">
               Max 500 characters. Shown beneath the title in search cards.
             </p>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block label-caps mb-1.5">
               Content
             </label>
             <textarea
               name="content"
               rows={14}
-              className="block w-full rounded-xl border border-slate-200 bg-white text-brand-text placeholder-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3"
+              className="block w-full rounded-xl border border-border bg-surface text-ink placeholder-muted-ink focus:border-brand-brass focus:ring-brand-brass focus:outline-none transition-colors px-4 py-3"
               value={formData.content}
               onChange={(e) => handleChange("content", e.target.value)}
             />
@@ -256,20 +256,20 @@ export default function ArticleEditor() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="block label-caps mb-1.5">
                 Tags
               </label>
               <div className="flex gap-1 mb-2">
                 {formData.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-600"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-ivory px-2.5 py-1 text-xs text-ink"
                   >
                     {tag}
                     <button
                       type="button"
                       onClick={() => removeTag(tag)}
-                      className="ml-1 text-slate-400 hover:text-danger"
+                      className="ml-1 text-muted-ink hover:text-danger"
                       aria-label={`Remove tag ${tag}`}
                     >
                       ×
@@ -290,7 +290,7 @@ export default function ArticleEditor() {
                   Add
                 </Button>
               </div>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-muted-ink">
                 Press Enter to add each tag (max 20).
               </p>
             </div>
@@ -300,9 +300,9 @@ export default function ArticleEditor() {
                   type="checkbox"
                   checked={formData.isPublished}
                   onChange={(e) => handleChange("isPublished", e.target.checked)}
-                  className="rounded text-indigo-600 focus:ring-indigo-500"
+                  className="rounded text-brand-navy focus:ring-brand-brass"
                 />
-                <span className="text-sm text-slate-600">Published</span>
+                <span className="label-caps">Published</span>
               </label>
             </div>
           </div>

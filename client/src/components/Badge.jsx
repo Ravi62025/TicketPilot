@@ -1,11 +1,11 @@
 import { forwardRef } from "react";
 
 const variants = {
-  default: "border-slate-200 text-slate-600 bg-slate-100",
-  primary: "border-indigo-100 text-indigo-700 bg-indigo-50",
-  success: "border-green-100 text-green-700 bg-green-50",
-  warning: "border-amber-100 text-amber-700 bg-amber-50",
-  danger: "border-red-100 text-red-700 bg-red-50",
+  default: "border-border text-muted-ink bg-ivory",
+  primary: "border-brand-navy/30 text-brand-navy bg-brand-navy/10",
+  success: "border-success-border text-success bg-success-tint",
+  warning: "border-warning-border text-warning-text bg-warning-tint",
+  danger: "border-danger-border text-danger bg-danger-tint",
 };
 
 const Badge = forwardRef(({ className = "", variant = "default", children, ...props }, ref) => {

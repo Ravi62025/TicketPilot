@@ -199,15 +199,18 @@ export default function TicketDetail() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-xl font-bold text-brand-text">
-            Ticket #{ticket._id.slice(-6)}
-          </h1>
-          <p className="text-slate-500 text-sm">
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:gap-4 min-w-0">
+          <h1 className="font-serif text-xl font-bold text-ink">
             {ticket.subject}
-          </p>
+          </h1>
+          <span className="text-xs font-medium text-muted-ink">
+            Ticket #{ticket._id.slice(-6)}
+          </span>
         </div>
+        <p className="text-xs text-muted-ink">
+          Created {new Date(ticket.createdAt).toLocaleDateString()}
+        </p>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => navigate("/tickets")}>
             <Ticket className="h-4 w-4 mr-2" /> Back to tickets
@@ -226,7 +229,7 @@ export default function TicketDetail() {
             {!isAgent && (
               <>
                 <div className="col-span-full">
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                  <label className="block label-caps mb-1.5">
                     Subject
                   </label>
                   <Input
@@ -236,13 +239,13 @@ export default function TicketDetail() {
                   />
                 </div>
                 <div className="col-span-full">
-                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                  <label className="block label-caps mb-1.5">
                     Description
                   </label>
                   <textarea
                     name="description"
                     rows={5}
-                    className="block w-full rounded-xl border border-slate-200 bg-white text-brand-text placeholder-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3"
+                    className="block w-full rounded-xl border border-border bg-white text-ink placeholder-muted-ink focus:border-brand-brass focus:ring-1 focus:ring-brand-brass focus:outline-none transition-colors px-4 py-3"
                     value={draft.description}
                     onChange={(e) => handleChange("description", e.target.value)}
                   />
@@ -252,7 +255,7 @@ export default function TicketDetail() {
 
             {!isCustomer && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Status
                 </label>
                 <Select
@@ -269,7 +272,7 @@ export default function TicketDetail() {
             )}
             {!isCustomer && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Priority
                 </label>
                 <Select
@@ -286,7 +289,7 @@ export default function TicketDetail() {
             )}
             {!isCustomer && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Category
                 </label>
                 <Select
@@ -305,7 +308,7 @@ export default function TicketDetail() {
             )}
             {!isCustomer && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Sentiment
                 </label>
                 <Select
@@ -322,7 +325,7 @@ export default function TicketDetail() {
             )}
             {(isAdmin || isAgent) && agents.length > 0 && (
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">
+                <label className="block text-sm font-medium text-muted-ink mb-1">
                   Assigned Agent
                 </label>
                 <Select
@@ -364,33 +367,33 @@ export default function TicketDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-brand-text mb-4">
+              <h3 className="font-serif text-lg font-semibold text-ink mb-4">
                 Description
               </h3>
-              <p className="text-slate-600 leading-relaxed whitespace-pre-wrap break-words">
+              <p className="text-muted-ink leading-relaxed whitespace-pre-wrap break-words">
                 {ticket.description}
               </p>
             </Card>
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-brand-text mb-4">
+              <h3 className="font-serif text-lg font-semibold text-ink mb-4">
                 Activity
               </h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 text-slate-400 mt-0.5" />
+                  <Clock className="h-5 w-5 text-muted-ink mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-brand-text">
+                    <p className="text-sm font-semibold text-ink">
                       Created {new Date(ticket.createdAt).toLocaleDateString()}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted-ink">
                       Ticket opened by {ticket.customer.name}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 text-slate-400 mt-0.5" />
+                  <Clock className="h-5 w-5 text-muted-ink mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-brand-text">
+                    <p className="text-sm font-semibold text-ink">
                       Last updated {new Date(ticket.updatedAt).toLocaleDateString()}
                     </p>
                   </div>
@@ -398,17 +401,17 @@ export default function TicketDetail() {
               </div>
             </Card>
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-brand-text mb-4">
+              <h3 className="font-serif text-lg font-semibold text-ink mb-4">
                 Conversation
               </h3>
               <Chat ticketId={ticket._id} draft={aiDraft} />
             </Card>
             {(isAgent || isAdmin) && (
-              <Card className="p-6">
-                <h3 className="text-lg font-semibold text-brand-text mb-4">
-                  AI Reply Draft
-                </h3>
-                <p className="text-sm text-slate-500 mb-4">
+              <Card className="p-6 border-l-4 border-l-brand-brass">
+                <div className="flex items-start gap-2 mb-3">
+                  <span className="label-caps">Draft</span>
+                </div>
+                <p className="text-sm text-muted-ink mb-4">
                   Generate a reply draft from relevant help articles.
                 </p>
                 <DraftBox ticketId={ticket._id} onDraftReady={handleSendDraft} />
@@ -418,7 +421,7 @@ export default function TicketDetail() {
 
           <div className="lg:col-span-1 space-y-6">
             <Card className="p-6">
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">
+              <h3 className="label-caps mb-4">
                 Ticket Info
               </h3>
               <div className="space-y-4">
@@ -427,34 +430,34 @@ export default function TicketDetail() {
                     {ticket.status.replace("_", " ")}
                   </Badge>
                 </div>
-                <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-slate-500">Category</span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="label-caps">Category</span>
                   <Badge variant="default">{ticket.category}</Badge>
                 </div>
-                <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-slate-500">Priority</span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="label-caps">Priority</span>
                   <Badge variant={PRIORITY_BADGE[ticket.priority]}>
                     {ticket.priority}
                   </Badge>
                 </div>
-                <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-slate-500">Sentiment</span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="label-caps">Sentiment</span>
                   <Badge variant={SENTIMENT_BADGE[ticket.sentiment]}>
                     {ticket.sentiment}
                   </Badge>
                 </div>
                 {ticket.aiStatus === "done" && (
-                  <div className="flex items-center gap-1 text-xs text-indigo-600 mt-1">
+                  <div className="flex items-center gap-1 text-xs text-muted-ink mt-1">
                     <Sparkles className="h-3 w-3" /> AI suggested
                   </div>
                 )}
                 {canEditLabels && (
                   <>
-                    <div className="pt-2 border-t border-slate-100">
+                    <div className="pt-2 border-t border-border">
                       <button
                         type="button"
                         onClick={() => setCorrectingLabels(!correctingLabels)}
-                        className="text-xs text-indigo-600 hover:text-indigo-800 underline underline-offset-4 font-medium py-1 px-2 rounded hover:bg-indigo-50 transition-colors"
+                        className="text-xs font-medium text-brand-navy hover:text-brand-navy-hover underline underline-offset-4 py-1 px-2 rounded hover:bg-brand-navy/10 transition-colors"
                       >
                         {correctingLabels ? "Cancel" : "Correct labels"}
                       </button>
@@ -462,7 +465,7 @@ export default function TicketDetail() {
                     {correctingLabels && (
                       <div className="mt-3 space-y-2">
                         <div>
-                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                          <label className="block text-xs font-medium text-muted-ink mb-1">
                             Category
                           </label>
                           <Select
@@ -480,7 +483,7 @@ export default function TicketDetail() {
                           </Select>
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                          <label className="block text-xs font-medium text-muted-ink mb-1">
                             Priority
                           </label>
                           <Select
@@ -496,7 +499,7 @@ export default function TicketDetail() {
                           </Select>
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-slate-500 mb-1">
+                          <label className="block text-xs font-medium text-muted-ink mb-1">
                             Sentiment
                           </label>
                           <Select
@@ -514,7 +517,7 @@ export default function TicketDetail() {
                         <button
                           type="button"
                           onClick={handleSaveLabels}
-                          className="w-full py-2 px-3 text-xs font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition-colors"
+                          className="w-full py-2 px-3 text-xs font-medium text-white bg-brand-navy rounded-xl hover:bg-brand-navy-hover transition-colors"
                         >
                           Save labels
                         </button>
@@ -522,29 +525,29 @@ export default function TicketDetail() {
                     )}
                   </>
                 )}
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-border">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center">
-                      <User className="h-4 w-4 text-indigo-600" />
+                    <div className="h-8 w-8 rounded-full bg-brand-navy/15 flex items-center justify-center">
+                      <User className="h-4 w-4 text-brand-navy" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-brand-text">
+                      <p className="text-sm font-semibold text-ink">
                         {ticket.customer.name}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-ink">
                         {ticket.customer.email}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="h-8 w-8 rounded-full bg-slate-100 flex items-center justify-center">
-                      <ShieldCheck className="h-4 w-4 text-slate-500" />
+                    <div className="h-8 w-8 rounded-full bg-surface flex items-center justify-center border border-border">
+                      <ShieldCheck className="h-4 w-4 text-muted-ink" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-brand-text">
+                      <p className="text-sm font-semibold text-ink">
                         {ticket.assignedAgent?.name || "Unassigned"}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-ink">
                         {ticket.assignedAgent?.role || "No agent assigned"}
                       </p>
                     </div>

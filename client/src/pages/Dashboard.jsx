@@ -30,10 +30,17 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { analyticsAPI } from "../api/analytics";
 
+// Palette colours for charts (replaces default Tailwind colours).
+const CHART_NAVY = "#1E2A44";
+const CHART_BRASS = "#B08D57";
+const CHART_SLATE = "#6E6A62";
+const CHART_GREEN = "#2F6B4F";
+const CHART_RED = "#9B2C2C";
+
 const SENTIMENT_COLORS = {
-  positive: "#10b981",   // green
-  neutral: "#64748b",    // slate
-  negative: "#ef4444",   // red
+  positive: CHART_GREEN,
+  neutral: CHART_SLATE,
+  negative: CHART_RED,
 };
 
 const statuses = [
@@ -54,6 +61,32 @@ const STATUS_BADGE = {
   in_progress: "warning",
   resolved: "success",
   closed: "default",
+};
+
+// Coloured dot for stat-card status indicator (replaces duplicate badge).
+const STATUS_DOT_COLOR = {
+  open: "#1E2A44",
+  in_progress: "#B08D57",
+  resolved: "#2F6B4F",
+  closed: "#6E6A62",
+};
+
+// Styled tooltip for Recharts charts (module level so Recharts recognises it).
+const CustomTooltip = ({ active, payload, label }) => {
+  if (active && payload && payload.length) {
+    const entry = payload[0];
+    const seriesColor = entry.color || entry.payload?.fill || "#B08D57";
+    return (
+      <div className="rounded-lg border border-border bg-white shadow-soft p-2 text-xs text-ink">
+        <p className="font-semibold mb-1">{label ?? entry.name}</p>
+        <p className="flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: seriesColor }} />
+          {entry.value}
+        </p>
+      </div>
+    );
+  }
+  return null;
 };
 
 export default function Dashboard() {
@@ -132,21 +165,20 @@ export default function Dashboard() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-brand-text">Dashboard</h2>
-            <p className="text-slate-500 text-sm">
+            <h2 className="font-serif text-xl font-bold text-ink">Dashboard</h2>
+            <p className="mt-1 text-sm text-muted-ink">
               Welcome back, {user.name || "there"}.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
-              Range
-            </span>
-            <div className="flex bg-slate-100 rounded-xl border border-slate-200">
+            <span className="label-caps">Range</span>
+            <div className="flex overflow-hidden p-0.5 rounded-xl border border-border bg-surface">
               {rangeOptions.map((opt) => (
                 <Button
                   key={opt.value}
-                  variant={range === opt.value ? "primary" : "outline"}
+                  variant={range === opt.value ? "primary" : "ghost"}
                   size="sm"
+                  className={`rounded-lg ${range !== opt.value ? "text-muted-ink" : ""}`}
                   onClick={() => setRange(opt.value)}
                 >
                   {opt.label}
@@ -172,7 +204,7 @@ export default function Dashboard() {
         {!loading && error && (
           <div className="flex items-center justify-center py-12 text-center">
             <EmptyState
-              icon={<AlertTriangle className="h-10 w-10 text-red-400" />}
+              icon={<AlertTriangle className="h-10 w-10 text-danger" />}
               title="Something went wrong"
               description={error}
               action={
@@ -191,44 +223,34 @@ export default function Dashboard() {
         {!loading && !error && analytics && (
           <>
             {/* Stat cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                  Total tickets
-                </p>
-                <div className="mt-1 text-3xl font-bold text-brand-text">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-6">
+              <Card className="p-6 self-start stat-card">
+                <p className="label-caps mb-2">Total tickets</p>
+                <div className="mt-1 text-4xl font-bold font-serif stat-number text-ink">
                   {analytics.totals.all ?? 0}
                 </div>
               </Card>
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                  Open
-                </p>
-                <div className="mt-1 text-3xl font-bold text-indigo-600">
+              <Card className="p-6 self-start stat-card">
+                <p className="label-caps mb-2">Open</p>
+                <div className="mt-1 text-4xl font-bold font-serif stat-number text-brand-navy">
                   {analytics.totals.open ?? 0}
                 </div>
               </Card>
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                  In progress
-                </p>
-                <div className="mt-1 text-3xl font-bold text-amber-500">
+              <Card className="p-6 self-start stat-card">
+                <p className="label-caps mb-2">In progress</p>
+                <div className="mt-1 text-4xl font-bold font-serif stat-number text-brand-navy">
                   {analytics.totals.in_progress ?? 0}
                 </div>
               </Card>
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                  Resolved
-                </p>
-                <div className="mt-1 text-3xl font-bold text-green-500">
+              <Card className="p-6 self-start stat-card">
+                <p className="label-caps mb-2">Resolved</p>
+                <div className="mt-1 text-4xl font-bold font-serif stat-number text-brand-navy">
                   {analytics.totals.resolved ?? 0}
                 </div>
               </Card>
-              <Card className="p-6">
-                <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                  Avg resolution time
-                </p>
-                <div className="mt-1 text-3xl font-bold text-brand-text">
+              <Card className="p-6 self-start stat-card">
+                <p className="label-caps mb-2">Avg resolution time</p>
+                <div className="mt-1 text-4xl font-bold font-serif stat-number text-brand-navy">
                   {analytics.averageResolutionHours ?? 0} hrs
                 </div>
               </Card>
@@ -238,17 +260,20 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Category bar chart */}
               <Card className="lg:col-span-2 p-6">
-                <h3 className="text-sm font-semibold text-slate-600 mb-4">
+                <h3 className="font-serif text-sm font-semibold text-ink mb-4">
                   Tickets by category
                 </h3>
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={categoryData} layout="vertical">
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E7E2D9" />
                       <XAxis type="number" hide />
-                      <YAxis type="category" dataKey="name" width={80} />
-                      <Tooltip cursor={{ fill: "transparent" }} />
-                      <Bar dataKey="value" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                      <YAxis type="category" dataKey="name" width={80} axisLine={false} tickLine={false} />
+                      <Tooltip
+                        content={<CustomTooltip />}
+                        cursor={{ fill: "transparent" }}
+                      />
+                      <Bar dataKey="value" fill={CHART_NAVY} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -256,17 +281,17 @@ export default function Dashboard() {
 
               {/* Priority bar chart */}
               <Card className="p-6">
-                <h3 className="text-sm font-semibold text-slate-600 mb-4">
+                <h3 className="font-serif text-sm font-semibold text-ink mb-4">
                   Tickets by priority
                 </h3>
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={priorityData} layout="vertical">
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E7E2D9" />
                       <XAxis type="number" hide />
-                      <YAxis type="category" dataKey="name" width={80} />
-                      <Tooltip cursor={{ fill: "transparent" }} />
-                      <Bar dataKey="value" fill="#10b981" radius={[4, 4, 0, 0]} />
+                      <YAxis type="category" dataKey="name" width={80} axisLine={false} tickLine={false} />
+                      <Tooltip content={<CustomTooltip />} cursor={{ fill: "transparent" }} />
+                      <Bar dataKey="value" fill={CHART_BRASS} radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -274,13 +299,13 @@ export default function Dashboard() {
 
               {/* Sentiment donut */}
               <Card className="p-6">
-                <h3 className="text-sm font-semibold text-slate-600 mb-4">
+                <h3 className="font-serif text-sm font-semibold text-ink mb-4">
                   Sentiment
                 </h3>
                 <div className="h-64 w-full flex items-center justify-center">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Tooltip />
+                      <Tooltip content={<CustomTooltip />} />
                       <Pie
                         data={sentimentData}
                         dataKey="value"
@@ -289,9 +314,9 @@ export default function Dashboard() {
                         cy="50%"
                         innerRadius={80}
                         outerRadius={100}
-                        fill="#888"
+                        fill="#6E6A62"
                         labelLine={false}
-                        label={{ position: "outside", fill: "#334155", fontSize: 12 }}
+                        label={{ position: "outside", fill: CHART_SLATE, fontSize: 12 }}
                       >
                         {sentimentData.map((entry) => (
                           <Cell
@@ -308,20 +333,20 @@ export default function Dashboard() {
 
             {/* Tickets per day line chart */}
             <Card className="p-6">
-              <h3 className="text-sm font-semibold text-slate-600 mb-4">
+              <h3 className="font-serif text-sm font-semibold text-ink mb-4">
                 Tickets created per day
               </h3>
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={dailyData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="date" tick={{ fontSize: 12 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E7E2D9" />
+                    <XAxis dataKey="date" tick={{ fontSize: 12 }} axisLine={false} tickLine={false} />
                     <YAxis hide />
-                    <Tooltip />
+                    <Tooltip content={<CustomTooltip />} cursor={{ stroke: "#E7E2D9" }} />
                     <Line
                       type="monotone"
                       dataKey="count"
-                      stroke="#4f46e5"
+                      stroke={CHART_NAVY}
                       strokeWidth={2}
                       dot={false}
                     />
@@ -340,8 +365,8 @@ export default function Dashboard() {
     return (
       <div className="space-y-6">
         <div>
-          <h2 className="text-xl font-bold text-brand-text">Dashboard</h2>
-          <p className="text-slate-500 text-sm">
+          <h2 className="font-serif text-xl font-bold text-ink">Dashboard</h2>
+          <p className="mt-1 text-sm text-muted-ink">
             Welcome back, {user.name || "there"}.
           </p>
         </div>
@@ -362,7 +387,7 @@ export default function Dashboard() {
         {!loading && error && (
           <div className="flex items-center justify-center py-12 text-center">
             <EmptyState
-              icon={<AlertTriangle className="h-10 w-10 text-red-400" />}
+              icon={<AlertTriangle className="h-10 w-10 text-danger" />}
               title="Something went wrong"
               description={error}
               action={
@@ -381,42 +406,38 @@ export default function Dashboard() {
         {!loading && !error && summary && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Unassigned open tickets */}
-            <Card className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                    Unassigned open tickets
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => navigate("/tickets?status=open&assignedAgent=unassigned")}
-                    startIcon={<Ticket className="h-4 w-4" />}
-                  >
-                    View
-                  </Button>
-                </div>
-                <div className="text-3xl font-bold text-brand-text">
+            <Card className="p-6 self-start stat-card">
+              <p className="label-caps mb-2">Unassigned open tickets</p>
+              <div className="mt-1 flex items-end gap-1">
+                <span className="text-4xl font-bold font-serif stat-number text-ink">
                   {summary.unassignedOpen ?? 0}
-                </div>
+                </span>
+              </div>
+              <div className="mt-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => navigate("/tickets?status=open&assignedAgent=unassigned")}
+                  startIcon={<Ticket className="h-4 w-4" />}
+                >
+                  View
+                </Button>
               </div>
             </Card>
 
             {/* My tickets by status */}
-            <Card className="p-6">
-              <p className="text-sm font-medium text-slate-500 uppercase tracking-wider mb-4">
-                My tickets
-              </p>
+            <Card className="p-6 self-start stat-card">
+              <p className="label-caps mb-2">My tickets</p>
               <div className="space-y-3">
                 {statuses.map((s) => (
                   <div
                     key={s.key}
-                    className="flex items-center justify-between text-sm p-3 rounded-lg hover:bg-slate-50 cursor-pointer group"
+                    className="flex items-center justify-between p-2 rounded-lg hover:bg-ivory cursor-pointer group"
                     onClick={() =>
                       navigate(`/tickets?status=${s.key}&assignedAgent=me`)
                     }
                   >
-                    <span className="text-slate-600">{s.label}</span>
+                    <span className="text-xs text-muted-ink">{s.label}</span>
                     <Badge variant={s.variant}>
                       {summary.myTickets[s.key] ?? 0}
                     </Badge>
@@ -426,24 +447,22 @@ export default function Dashboard() {
             </Card>
 
             {/* Urgent open tickets */}
-            <Card className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                    Urgent open tickets
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => navigate("/tickets?status=open&priority=urgent")}
-                    startIcon={<AlertTriangle className="h-4 w-4" />}
-                  >
-                    View
-                  </Button>
-                </div>
-                <div className="text-3xl font-bold text-red-500">
+            <Card className="p-6 self-start stat-card">
+              <p className="label-caps mb-2">Urgent open tickets</p>
+              <div className="mt-1 flex items-end gap-1">
+                <span className="text-4xl font-bold font-serif text-brand-navy">
                   {summary.urgentOpen ?? 0}
-                </div>
+                </span>
+              </div>
+              <div className="mt-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => navigate("/tickets?status=open&priority=urgent")}
+                  startIcon={<AlertTriangle className="h-4 w-4" />}
+                >
+                  View
+                </Button>
               </div>
             </Card>
           </div>
@@ -456,8 +475,8 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-brand-text">Dashboard</h2>
-        <p className="text-slate-500 text-sm">
+        <h2 className="font-serif text-xl font-bold text-ink">Dashboard</h2>
+        <p className="mt-1 text-sm text-muted-ink">
           Welcome back, {user.name || "there"}.
         </p>
       </div>
@@ -478,21 +497,12 @@ export default function Dashboard() {
       {!loading && !error && summary && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {statuses.map((s) => (
-            <Card key={s.key} className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-medium text-slate-500 uppercase tracking-wider">
-                    {s.label}
-                  </p>
-                  <div className="mt-1 text-3xl font-bold text-brand-text">
-                    {summary.counts[s.key] ?? 0}
-                  </div>
-                </div>
-                <div className="h-12 w-12 rounded-full bg-slate-50 flex items-center justify-center">
-                  <Badge variant={s.variant} className="text-xs">
-                    {s.label}
-                  </Badge>
-                </div>
+            <Card key={s.key} className="p-6 stat-card">
+              <p className="label-caps mb-2">{s.label}</p>
+              <div className="mt-1 flex items-end gap-1">
+                <span className="text-4xl font-bold font-serif stat-number text-ink">
+                  {summary.counts[s.key] ?? 0}
+                </span>
               </div>
             </Card>
           ))}
@@ -501,16 +511,16 @@ export default function Dashboard() {
 
       {!loading && !error && summary && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="flex flex-col justify-between p-6 rounded-2xl border border-slate-200 bg-white">
+          <div className="flex flex-col self-start p-6 rounded-2xl border border-border bg-surface">
             <div>
-              <h3 className="text-lg font-semibold text-brand-text mb-2">
+              <h3 className="font-serif text-lg font-semibold text-ink mb-2">
                 Need help?
               </h3>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-muted-ink">
                 Create a new support ticket and track its progress.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="mt-4 grid grid-cols-2 gap-3">
               <Button
                 variant="primary"
                 onClick={() => navigate("/tickets/new")}
@@ -531,7 +541,7 @@ export default function Dashboard() {
           </div>
 
           <Card className="p-6">
-            <h3 className="text-sm font-semibold text-slate-600 mb-4">
+            <h3 className="font-serif text-sm font-semibold text-ink mb-4">
               Recent tickets
             </h3>
             {loading ? (
@@ -545,16 +555,16 @@ export default function Dashboard() {
                 {summary.recentTickets.map((t) => (
                   <div
                     key={t._id}
-                    className="flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors"
+                    className="flex items-center justify-between p-3 rounded-lg border border-border hover:bg-ivory transition-colors"
                   >
                     <div>
                       <Link
                         to={`/tickets/${t._id}`}
-                        className="font-medium text-brand-text hover:underline"
+                        className="font-medium text-ink hover:underline"
                       >
                         {t.subject}
                       </Link>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-ink">
                         {new Date(t.createdAt).toLocaleDateString()}
                       </p>
                     </div>
@@ -566,7 +576,7 @@ export default function Dashboard() {
               </div>
             ) : (
               <EmptyState
-                icon={<Ticket className="h-10 w-10 text-slate-300" />}
+                icon={<Ticket className="h-10 w-10 text-muted-ink" />}
                 title="No recent tickets"
                 description="You haven't created any tickets yet."
                 action={
@@ -583,7 +593,7 @@ export default function Dashboard() {
       {!loading && error && (
         <div className="flex items-center justify-center py-12 text-center">
           <EmptyState
-            icon={<AlertTriangle className="h-10 w-10 text-red-400" />}
+            icon={<AlertTriangle className="h-10 w-10 text-danger" />}
             title="Something went wrong"
             description={error}
             action={

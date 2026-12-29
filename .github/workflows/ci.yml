@@ -9,8 +9,6 @@ on:
 jobs:
   server:
     runs-on: ubuntu-latest
-    services:
-      # Not used: tests run against mongodb-memory-server (in-memory).
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

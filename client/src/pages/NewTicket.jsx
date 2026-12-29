@@ -73,13 +73,13 @@ export default function NewTicket() {
     <div className="max-w-2xl mx-auto">
       <Card className="p-6">
         <div className="flex items-center gap-2 mb-6">
-          <Ticket className="h-5 w-5 text-indigo-600" />
-          <h2 className="text-xl font-bold text-brand-text">New Ticket</h2>
+          <Ticket className="h-5 w-5 text-brand-navy" />
+          <h2 className="text-xl font-bold text-brand-navy">New Ticket</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block label-caps mb-1.5">
               Subject
             </label>
             <Input
@@ -92,23 +92,29 @@ export default function NewTicket() {
             {errors.subject && (
               <p className="mt-1 text-xs text-danger">{errors.subject}</p>
             )}
+            <p className="mt-1 text-xs text-muted-ink">
+              A short subject helps the team route your ticket quickly.
+            </p>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
+            <label className="block label-caps mb-1.5">
               Description
             </label>
             <textarea
               name="description"
               placeholder="Describe your issue in detail"
               rows={5}
-              className={`block w-full rounded-xl border bg-white text-brand-text placeholder-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors disabled:bg-slate-50 disabled:cursor-not-allowed px-4 py-3 ${errors.description ? "border-danger focus:ring-danger focus:border-danger" : ""}`}
+              className={`block w-full rounded-xl border bg-surface text-ink placeholder-muted-ink focus:border-brand-brass focus:ring-brand-brass focus:outline-none transition-colors disabled:bg-ivory disabled:cursor-not-allowed px-4 py-3 ${errors.description ? "border-danger focus:ring-danger focus:border-danger" : ""}`}
               value={formData.description}
               onChange={handleChange}
             />
             {errors.description && (
               <p className="mt-1 text-xs text-danger">{errors.description}</p>
             )}
+            <p className="mt-1 text-xs text-muted-ink">
+              Include steps to reproduce and any error messages you saw.
+            </p>
           </div>
 
           <div className="pt-4 flex justify-end">
@@ -123,7 +129,7 @@ export default function NewTicket() {
           </div>
         </form>
 
-        <p className="mt-4 text-sm text-slate-500">
+        <p className="mt-4 text-sm text-muted-ink">
           The ticket will be classified automatically (category, priority,
           sentiment) and created under your account ({user?.email}).
         </p>
