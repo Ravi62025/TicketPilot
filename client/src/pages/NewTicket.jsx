@@ -74,7 +74,7 @@ export default function NewTicket() {
       <Card className="p-6">
         <div className="flex items-center gap-2 mb-6">
           <Ticket className="h-5 w-5 text-brand-navy" />
-          <h2 className="text-xl font-bold text-brand-text">New Ticket</h2>
+          <h2 className="text-xl font-bold text-brand-navy">New Ticket</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -92,6 +92,9 @@ export default function NewTicket() {
             {errors.subject && (
               <p className="mt-1 text-xs text-danger">{errors.subject}</p>
             )}
+            <p className="mt-1 text-xs text-muted-ink">
+              A short subject helps the team route your ticket quickly.
+            </p>
           </div>
 
           <div>
@@ -109,6 +112,9 @@ export default function NewTicket() {
             {errors.description && (
               <p className="mt-1 text-xs text-danger">{errors.description}</p>
             )}
+            <p className="mt-1 text-xs text-muted-ink">
+              Include steps to reproduce and any error messages you saw.
+            </p>
           </div>
 
           <div className="pt-4 flex justify-end">

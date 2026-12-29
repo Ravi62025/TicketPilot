@@ -110,7 +110,7 @@ export default function HelpCenter() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold text-brand-text">Help Center</h2>
+        <h2 className="text-2xl font-bold text-ink">Help Center</h2>
         <p className="mt-1 text-muted-ink">
           Search our help articles. Results are ranked by semantic relevance.
         </p>
@@ -217,7 +217,7 @@ export default function HelpCenter() {
                   {article.category}
                 </Badge>
               </div>
-              <h3 className="text-lg font-bold text-brand-text mb-2 line-clamp-2">
+              <h3 className="text-lg font-bold text-ink mb-2 line-clamp-2">
                 {article.title}
               </h3>
               <p className="text-sm text-muted-ink mb-4 line-clamp-3">

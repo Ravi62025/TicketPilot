@@ -45,7 +45,7 @@ export default function Preview() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-brand-text">Component Preview</h2>
+        <h2 className="text-2xl font-bold text-ink">Component Preview</h2>
         <p className="mt-1 text-muted-ink">
           Temporary preview page showcasing all reusable components.
         </p>
@@ -54,7 +54,7 @@ export default function Preview() {
       {/* Buttons */}
       <section className="card">
         <div className="card-header">
-          <h3 className="text-lg font-semibold text-brand-text">Buttons</h3>
+          <h3 className="text-lg font-semibold text-ink">Buttons</h3>
         </div>
         <div className="card-body flex flex-wrap gap-3">
           <Button variant="primary">Primary</Button>
@@ -80,7 +80,7 @@ export default function Preview() {
       {/* Inputs & Selects */}
       <section className="card">
         <div className="card-header">
-          <h3 className="text-lg font-semibold text-brand-text">Inputs & Select</h3>
+          <h3 className="text-lg font-semibold text-ink">Inputs & Select</h3>
         </div>
         <div className="card-body grid grid-cols-1 md:grid-cols-3 gap-4">
           <Input placeholder="Full name" />
@@ -100,7 +100,7 @@ export default function Preview() {
         {statuses.map((s) => (
           <Card key={s.label} className="p-4">
             <div className="flex items-center justify-between mb-3">
-              <h4 className="font-semibold text-brand-text">{s.label}</h4>
+              <h4 className="font-semibold text-ink">{s.label}</h4>
               <Badge variant={s.variant}>{s.label}</Badge>
             </div>
             <p className="text-sm text-muted-ink">Ticket description example.</p>
@@ -111,7 +111,7 @@ export default function Preview() {
       {/* Toast demo */}
       <section className="card">
         <div className="card-header">
-          <h3 className="text-lg font-semibold text-brand-text">Toasts</h3>
+          <h3 className="text-lg font-semibold text-ink">Toasts</h3>
         </div>
         <div className="card-body grid grid-cols-2 md:grid-cols-4 gap-3">
           <Button
@@ -144,7 +144,7 @@ export default function Preview() {
       {/* Modal demo */}
       <section className="card">
         <div className="card-header">
-          <h3 className="text-lg font-semibold text-brand-text">Modal</h3>
+          <h3 className="text-lg font-semibold text-ink">Modal</h3>
         </div>
         <div className="card-body">
           <Button
@@ -184,7 +184,7 @@ export default function Preview() {
       {/* Skeleton demo */}
       <section className="card">
         <div className="card-header">
-          <h3 className="text-lg font-semibold text-brand-text">Skeleton Loading</h3>
+          <h3 className="text-lg font-semibold text-ink">Skeleton Loading</h3>
         </div>
         <div className="card-body space-y-3">
           <Skeleton width="40%" height="1.5rem" />
@@ -200,7 +200,7 @@ export default function Preview() {
       {/* EmptyState demo */}
       <section className="card">
         <div className="card-header">
-          <h3 className="text-lg font-semibold text-brand-text">Empty State</h3>
+          <h3 className="text-lg font-semibold text-ink">Empty State</h3>
         </div>
         <div className="card-body p-12">
           <EmptyState

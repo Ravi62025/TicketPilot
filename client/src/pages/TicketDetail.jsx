@@ -199,15 +199,18 @@ export default function TicketDetail() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-xl font-bold text-brand-text">
-            Ticket #{ticket._id.slice(-6)}
-          </h1>
-          <p className="text-muted-ink text-sm">
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:gap-4 min-w-0">
+          <h1 className="font-serif text-xl font-bold text-ink">
             {ticket.subject}
-          </p>
+          </h1>
+          <span className="text-xs font-medium text-muted-ink">
+            Ticket #{ticket._id.slice(-6)}
+          </span>
         </div>
+        <p className="text-xs text-muted-ink">
+          Created {new Date(ticket.createdAt).toLocaleDateString()}
+        </p>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => navigate("/tickets")}>
             <Ticket className="h-4 w-4 mr-2" /> Back to tickets
@@ -226,7 +229,7 @@ export default function TicketDetail() {
             {!isAgent && (
               <>
                 <div className="col-span-full">
-                  <label className="block text-sm font-medium text-muted-ink mb-1">
+                  <label className="block label-caps mb-1.5">
                     Subject
                   </label>
                   <Input
@@ -236,13 +239,13 @@ export default function TicketDetail() {
                   />
                 </div>
                 <div className="col-span-full">
-                  <label className="block text-sm font-medium text-muted-ink mb-1">
+                  <label className="block label-caps mb-1.5">
                     Description
                   </label>
                   <textarea
                     name="description"
                     rows={5}
-                    className="block w-full rounded-xl border border-border bg-white text-brand-text placeholder-muted-ink focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3"
+                    className="block w-full rounded-xl border border-border bg-white text-ink placeholder-muted-ink focus:border-brand-brass focus:ring-1 focus:ring-brand-brass focus:outline-none transition-colors px-4 py-3"
                     value={draft.description}
                     onChange={(e) => handleChange("description", e.target.value)}
                   />
@@ -364,7 +367,7 @@ export default function TicketDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-brand-text mb-4">
+              <h3 className="font-serif text-lg font-semibold text-ink mb-4">
                 Description
               </h3>
               <p className="text-muted-ink leading-relaxed whitespace-pre-wrap break-words">
@@ -372,14 +375,14 @@ export default function TicketDetail() {
               </p>
             </Card>
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-brand-text mb-4">
+              <h3 className="font-serif text-lg font-semibold text-ink mb-4">
                 Activity
               </h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
                   <Clock className="h-5 w-5 text-muted-ink mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-brand-text">
+                    <p className="text-sm font-semibold text-ink">
                       Created {new Date(ticket.createdAt).toLocaleDateString()}
                     </p>
                     <p className="text-xs text-muted-ink">
@@ -390,7 +393,7 @@ export default function TicketDetail() {
                 <div className="flex items-start gap-3">
                   <Clock className="h-5 w-5 text-muted-ink mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-brand-text">
+                    <p className="text-sm font-semibold text-ink">
                       Last updated {new Date(ticket.updatedAt).toLocaleDateString()}
                     </p>
                   </div>
@@ -398,16 +401,16 @@ export default function TicketDetail() {
               </div>
             </Card>
             <Card className="p-6">
-              <h3 className="text-lg font-semibold text-brand-text mb-4">
+              <h3 className="font-serif text-lg font-semibold text-ink mb-4">
                 Conversation
               </h3>
               <Chat ticketId={ticket._id} draft={aiDraft} />
             </Card>
             {(isAgent || isAdmin) && (
-              <Card className="p-6">
-                <h3 className="text-lg font-semibold text-brand-text mb-4">
-                  AI Reply Draft
-                </h3>
+              <Card className="p-6 border-l-4 border-l-brand-brass">
+                <div className="flex items-start gap-2 mb-3">
+                  <span className="label-caps">Draft</span>
+                </div>
                 <p className="text-sm text-muted-ink mb-4">
                   Generate a reply draft from relevant help articles.
                 </p>
@@ -427,18 +430,18 @@ export default function TicketDetail() {
                     {ticket.status.replace("_", " ")}
                   </Badge>
                 </div>
-                <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-muted-ink">Category</span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="label-caps">Category</span>
                   <Badge variant="default">{ticket.category}</Badge>
                 </div>
-                <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-muted-ink">Priority</span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="label-caps">Priority</span>
                   <Badge variant={PRIORITY_BADGE[ticket.priority]}>
                     {ticket.priority}
                   </Badge>
                 </div>
-                <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-xs font-medium text-muted-ink">Sentiment</span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="label-caps">Sentiment</span>
                   <Badge variant={SENTIMENT_BADGE[ticket.sentiment]}>
                     {ticket.sentiment}
                   </Badge>

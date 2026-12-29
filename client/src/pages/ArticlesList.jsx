@@ -72,7 +72,7 @@ export default function ArticlesList() {
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-brand-text">Help Articles</h2>
+          <h2 className="text-xl font-bold text-ink">Help Articles</h2>
           <p className="text-muted-ink text-sm">
             Manage published and draft help articles.
           </p>
@@ -182,7 +182,7 @@ function LinkToArticle({ article }) {
     <button
       type="button"
       onClick={() => navigate(url)}
-      className="text-left font-medium text-brand-text hover:underline flex items-center gap-1"
+      className="text-left font-medium text-ink hover:underline flex items-center gap-1"
     >
       {article.title}
       <span className="text-xs opacity-50">&#8594;</span>

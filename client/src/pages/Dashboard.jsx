@@ -314,7 +314,7 @@ export default function Dashboard() {
                         cy="50%"
                         innerRadius={80}
                         outerRadius={100}
-                        fill="#888"
+                        fill="#6E6A62"
                         labelLine={false}
                         label={{ position: "outside", fill: CHART_SLATE, fontSize: 12 }}
                       >
@@ -560,7 +560,7 @@ export default function Dashboard() {
                     <div>
                       <Link
                         to={`/tickets/${t._id}`}
-                        className="font-medium text-brand-text hover:underline"
+                        className="font-medium text-ink hover:underline"
                       >
                         {t.subject}
                       </Link>

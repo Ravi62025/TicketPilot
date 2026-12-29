@@ -96,11 +96,45 @@ Small uppercase labels use `label-caps` (Inter, 12px, 600, uppercase, 0.06em tra
 
 ## Layout / grids
 
-- Staff Tickets filter bar: one row of five controls at 1280px+ (`xl:grid-cols-5`), two columns on tablet (`md:grid-cols-2`), one on mobile (`grid-cols-1`).
+- Staff Tickets filter bar: compact controls, consistent heights, label-caps labels above each control, `grid-cols-1 md:grid-cols-2 xl:grid-cols-5` at 1280px+. Quiet "Clear filters" ghost text button when filters are active.
+- Customer Tickets filter bar: single search input with `label-caps` label above it.
+- Tickets table rows: comfortable padding (`px-6 py-4`), subtle hover (`hover:bg-ivory`), subject as navy link, status/priority badges in palette.
+- Tickets pagination: "Showing x to y of z" in `label-caps` style, Previous and Next buttons with text labels (not only chevrons).
 
 ## Legacy token remap
 
 `brand.primary`, `brand.secondary`, `brand.bg`, `brand.card`, `brand.text`, `indigo.*`, and `slate.*` still exist in `tailwind.config.js` and now resolve to the new palette values, so existing pages keep rendering unchanged.
+
+## Phase 3 additions
+
+### Users table
+
+- Staff Users table uses the same table style as Tickets: hairline row dividers (`border-b border-border`), subtle hover (`hover:bg-ivory`), comfortable padding (`px-6 py-4`), role and status badges in the palette.
+- Row actions (Deactivate/Reactivate) render as `variant="ghost"` icon-text buttons.
+- Pagination uses text labels ("Previous", "Next") instead of only chevron icons, with "Showing x to y of z" in `label-caps` style.
+- Filter bar uses `label-caps` labels above each control, `grid-cols-1 md:grid-cols-4 gap-3 items-end` at 1280px+.
+- Add agent modal and status confirmation modal follow the standard `Modal` treatment: white surface, hairline border, navy title text, `label-caps` labels, inline errors in `text-danger`, ghost Cancel and primary/danger confirm buttons.
+
+### NewTicket
+
+- Clear white card (`Card`, `p-6`), `label-caps` labels above each field.
+- Helper text below each field in `text-xs text-muted-ink`.
+- Inline errors in `text-xs text-danger` directly under the field.
+- Primary navy submit button (`variant="primary"`).
+
+### Chat composer
+
+- Textarea and Send button side by side: `flex items-end gap-2` on the wrapper div.
+- Textarea takes remaining width (`w-full`) with a fixed height (`style={{ height: "100px" }}`).
+- Send button is a 44px square navy button (`h-11 w-11 p-0`, `variant="primary"`) on the right with `aria-label="Send message"`.
+- The "Enter to send · Shift+Enter for a new line" hint sits on its own line below the row in normal flow: `text-xs text-muted-ink mt-1`, not absolutely positioned.
+
+### Article reading width
+
+- ArticleDetail page title in serif (`font-serif`), navy text (`text-brand-navy`), comfortable line height (`leading-relaxed`).
+- Article body uses `max-w-prose` (35rem) for a readable line length with `text-ink leading-relaxed`.
+- Category and tag badges use `variant="default"` (neutral).
+- Back link ("Back to help center") rendered as an outline button above the card.
 
 ## Location
 

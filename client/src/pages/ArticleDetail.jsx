@@ -57,7 +57,7 @@ export default function ArticleDetail() {
         <div className="flex items-start justify-between mb-4">
           <div>
             <Sparkles className="h-4 w-4 text-brand-brass mb-2" />
-            <h2 className="text-2xl font-bold text-brand-text mb-2">
+            <h2 className="font-serif text-2xl font-bold text-brand-navy mb-2">
               {article.title}
             </h2>
             <p className="text-sm text-muted-ink mb-3">
@@ -68,7 +68,7 @@ export default function ArticleDetail() {
                 {article.category || "General"}
               </Badge>
               {(article.tags || []).slice(0, 5).map((tag) => (
-                <Badge key={tag} variant="default" className="text-[10px]">
+                <Badge key={tag} variant="default">
                   {tag}
                 </Badge>
               ))}
@@ -82,7 +82,7 @@ export default function ArticleDetail() {
           </div>
         </div>
 
-        <div className="prose prose-slate max-w-none text-brand-text leading-relaxed">
+        <div className="max-w-prose text-ink leading-relaxed">
           {article.content.split("\n\n").map((para, i) => (
             <p key={i} className="mb-4 whitespace-pre-wrap break-words">
               {para}

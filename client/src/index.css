@@ -60,15 +60,15 @@
     background: transparent;
   }
   .composer-scrollbar::-webkit-scrollbar-thumb {
-    background: #B8B2A6;
+    background: var(--color-muted-ink);
     border-radius: 3px;
   }
   .composer-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: var(--color-muted-ink);
+    background: var(--color-ink);
   }
   .composer-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: #B8B2A6 transparent;
+    scrollbar-color: var(--color-muted-ink) transparent;
   }
 
   /* Faint CSS-only diagonal-line pattern for navy panels */

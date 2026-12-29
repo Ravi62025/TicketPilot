@@ -136,7 +136,7 @@ export default function DraftBox({ ticketId, onDraftReady }) {
 
       <div className="relative">
         <textarea
-          className="block w-full rounded-xl border border-border bg-white text-brand-text placeholder-muted-ink focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words"
+          className="block w-full rounded-xl border border-border bg-white text-ink placeholder-muted-ink focus:border-brand-brass focus:ring-1 focus:ring-brand-brass focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words"
           rows={6}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}

@@ -179,7 +179,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => setSidebarOpen((prev) => !prev)}
-              className="md:hidden rounded-xl p-2 text-muted-ink hover:bg-slate-100 hover:text-muted-ink"
+              className="md:hidden rounded-xl p-2 text-muted-ink hover:bg-ivory hover:text-muted-ink"
               aria-label="Toggle sidebar"
             >
               <Menu className="h-5 w-5" />

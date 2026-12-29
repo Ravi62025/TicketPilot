@@ -6,7 +6,7 @@ const EmptyState = forwardRef(
       <div ref={ref} className={`flex flex-col items-center justify-center py-12 text-center ${className}`} {...props}>
         {icon && <div className="mb-4 text-muted-ink">{icon}</div>}
         {title && (
-          <h3 className="text-lg font-semibold text-brand-text">{title}</h3>
+          <h3 className="text-lg font-semibold text-brand-navy">{title}</h3>
         )}
         {description && (
           <p className="mt-1 text-muted-ink max-w-sm mx-auto">{description}</p>

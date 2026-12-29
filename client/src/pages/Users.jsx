@@ -1,9 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
-  Search,
-  Filter,
-  Clock,
   Plus,
   ChevronLeft,
   ChevronRight,
@@ -335,7 +332,7 @@ export default function Users() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-brand-text">Users</h2>
+          <h2 className="text-xl font-bold text-ink">Users</h2>
           <p className="text-muted-ink text-sm">
             Manage team members and customer accounts
           </p>
@@ -348,12 +345,9 @@ export default function Users() {
       </div>
 
       <Card className="p-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <Search className="h-4 w-4 text-muted-ink" />
-              <span className="text-sm font-medium text-muted-ink">Search</span>
-            </div>
+            <label className="block label-caps mb-1.5">Search</label>
             <Input
               placeholder="Search name or email…"
               value={typedSearch}
@@ -361,10 +355,7 @@ export default function Users() {
             />
           </div>
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <Filter className="h-4 w-4 text-muted-ink" />
-              <span className="text-sm font-medium text-muted-ink">Role</span>
-            </div>
+            <label className="block label-caps mb-1.5">Role</label>
             <Select
               value={filters.role}
               onChange={(e) => handleFilterChange("role", e.target.value)}
@@ -377,10 +368,7 @@ export default function Users() {
             </Select>
           </div>
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <Clock className="h-4 w-4 text-muted-ink" />
-              <span className="text-sm font-medium text-muted-ink">Status</span>
-            </div>
+            <label className="block label-caps mb-1.5">Status</label>
             <Select
               value={filters.status}
               onChange={(e) => handleFilterChange("status", e.target.value)}
@@ -468,7 +456,7 @@ export default function Users() {
                         <div className="rounded-full bg-brand-navy/15 p-1.5 border border-brand-navy/30">
                           <UserIcon className="h-4 w-4 text-brand-navy" />
                         </div>
-                        <p className="text-sm font-medium text-brand-text truncate">
+                        <p className="text-sm font-medium text-ink truncate">
                           {u.name}
                         </p>
                       </div>
@@ -492,7 +480,7 @@ export default function Users() {
                     <td className="px-6 py-4 text-right">
                       {canManage(u) && (
                         <Button
-                          variant="outline"
+                          variant="ghost"
                           size="sm"
                           onClick={() => handleToggleStatus(u, u.isActive === false)}
                           title={roleTooltip(u)}
@@ -526,7 +514,7 @@ export default function Users() {
               disabled={page === 1}
               onClick={() => goToPage(page - 1)}
             >
-              <ChevronLeft className="h-4 w-4" />
+              Previous
             </Button>
             <Button
               variant="outline"
@@ -534,7 +522,7 @@ export default function Users() {
               disabled={page === pagination.pages}
               onClick={() => goToPage(page + 1)}
             >
-              <ChevronRight className="h-4 w-4" />
+              Next
             </Button>
           </div>
         </div>
@@ -547,7 +535,7 @@ export default function Users() {
             <p className="mt-1 text-xs text-danger">{formErrors._server}</p>
           )}
           <div>
-            <label className="block text-sm font-medium text-muted-ink mb-1">
+            <label className="block label-caps mb-1.5">
               Full name
             </label>
             <Input
@@ -560,7 +548,7 @@ export default function Users() {
             {formErrors.name && <p className="mt-1 text-xs text-danger">{formErrors.name}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-muted-ink mb-1">
+            <label className="block label-caps mb-1.5">
               Email
             </label>
             <div className="relative">
@@ -576,7 +564,7 @@ export default function Users() {
             {formErrors.email && <p className="mt-1 text-xs text-danger">{formErrors.email}</p>}
           </div>
           <div>
-            <label className="block text-sm font-medium text-muted-ink mb-1">
+            <label className="block label-caps mb-1.5">
               Password
             </label>
             <div className="relative">

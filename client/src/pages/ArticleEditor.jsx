@@ -174,7 +174,7 @@ export default function ArticleEditor() {
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold text-brand-text">
+          <h2 className="text-xl font-bold text-brand-navy">
             {isEdit ? "Edit Article" : "Create Article"}
           </h2>
           <p className="text-muted-ink text-sm">
@@ -302,7 +302,7 @@ export default function ArticleEditor() {
                   onChange={(e) => handleChange("isPublished", e.target.checked)}
                   className="rounded text-brand-navy focus:ring-brand-brass"
                 />
-                <span className="text-sm text-ink">Published</span>
+                <span className="label-caps">Published</span>
               </label>
             </div>
           </div>

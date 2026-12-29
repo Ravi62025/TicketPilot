@@ -305,7 +305,7 @@ export default function Chat({ ticketId, className = "", draft = null }) {
               if (group.type === "date") {
                 return (
                   <div key={`date-${i}`} className="flex justify-center mb-1">
-                    <span className="text-xs text-muted-ink bg-slate-100 px-3 py-1 rounded-full">
+                    <span className="text-xs text-muted-ink bg-ivory px-3 py-1 rounded-full">
                       {group.label}
                     </span>
                   </div>
@@ -337,25 +337,36 @@ export default function Chat({ ticketId, className = "", draft = null }) {
 
       {/* Composer */}
       <div className="px-4 py-3 border-t border-border bg-white">
-        <form onSubmit={handleSend} className="flex items-end gap-2">
-          <textarea
-            ref={composerRef}
-            rows={1}
-            placeholder="Type a message…"
-            value={input}
-            onChange={(e) => {
-              setInput(e.target.value);
-              handleTyping();
-            }}
-            onBlur={handleStopTyping}
-            onKeyDown={handleKeyDown}
-            disabled={!user}
-            className="block w-full rounded-xl border border-border bg-white text-brand-text placeholder-muted-ink focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-rows resize-none overflow-y-auto composer-scrollbar"
-            style={{ height: "130px" }}
-          />
-          <Button variant="primary" type="submit" className="h-12 w-12 rounded-xl p-0" disabled={!input.trim() || !user}>
-            <Send className="h-5 w-5 text-white" />
-          </Button>
+        <form onSubmit={handleSend} className="flex flex-col gap-2">
+          <div className="flex items-end gap-2">
+            <textarea
+              ref={composerRef}
+              rows={1}
+              placeholder="Type a message…"
+              value={input}
+              onChange={(e) => {
+                setInput(e.target.value);
+                handleTyping();
+              }}
+              onBlur={handleStopTyping}
+              onKeyDown={handleKeyDown}
+              disabled={!user}
+              className="block w-full rounded-xl border border-border bg-white text-ink placeholder-muted-ink focus:border-brand-brass focus:ring-1 focus:ring-brand-brass focus:outline-none transition-colors px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-rows resize-none overflow-y-auto composer-scrollbar"
+              style={{ height: "100px" }}
+            />
+            <Button
+              variant="primary"
+              type="submit"
+              className="h-11 w-11 p-0"
+              disabled={!input.trim() || !user}
+              aria-label="Send message"
+            >
+              <Send className="h-5 w-5 text-white" />
+            </Button>
+          </div>
+          <p className="text-xs text-muted-ink mt-1">
+            Enter to send · Shift+Enter for new line
+          </p>
         </form>
       </div>
     </div>
